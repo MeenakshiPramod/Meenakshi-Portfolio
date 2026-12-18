@@ -48,7 +48,10 @@ export const experienceItemSchema = z.object({
   monogram: z.string().min(1).max(3),
   location: z.string(),
   start: z.string().regex(/^\d{4}-\d{2}$/),
-  end: z.string().regex(/^\d{4}-\d{2}$/).nullable(),
+  end: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/)
+    .nullable(),
   dateLabel: z.string(),
   summary: z.string(),
   bullets: z.array(z.string()).min(1),
@@ -141,9 +144,7 @@ export const architectureSchema = z.object({
       }),
     )
     .min(2),
-  edges: z.array(
-    z.object({ from: z.string(), to: z.string(), label: z.string().optional() }),
-  ),
+  edges: z.array(z.object({ from: z.string(), to: z.string(), label: z.string().optional() })),
 });
 
 export const caseStudySchema = z.object({

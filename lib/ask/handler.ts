@@ -27,7 +27,8 @@ export async function handleAsk(req: Request, fetchImpl?: typeof fetch): Promise
   const origin = req.headers.get("origin");
   if (origin) {
     try {
-      if (new URL(origin).host !== req.headers.get("host")) return json({ message: "Forbidden." }, 403);
+      if (new URL(origin).host !== req.headers.get("host"))
+        return json({ message: "Forbidden." }, 403);
     } catch {
       return json({ message: "Forbidden." }, 403);
     }
@@ -41,11 +42,9 @@ export async function handleAsk(req: Request, fetchImpl?: typeof fetch): Promise
   if (!mine.ok || !all.ok) {
     const ms = !mine.ok ? mine.retryAfterMs : !all.ok ? all.retryAfterMs : 0;
     const seconds = Math.max(1, Math.ceil(ms / 1000));
-    return json(
-      { message: "Too many questions. Please try again in a few minutes." },
-      429,
-      { "retry-after": String(seconds) },
-    );
+    return json({ message: "Too many questions. Please try again in a few minutes." }, 429, {
+      "retry-after": String(seconds),
+    });
   }
 
   const raw = await req.text();

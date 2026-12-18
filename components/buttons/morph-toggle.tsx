@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export const variant = "btn-morph" as const;
 
@@ -10,13 +10,16 @@ function readTheme(): Theme {
   return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 }
 
+/** The theme lives on the <html> element, so the button follows that attribute. */
+function subscribe(cb: () => void) {
+  const observer = new MutationObserver(cb);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
+
 /** Theme toggle: the sun's disc slides into a crescent and the rays fold away. */
 export function MorphToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    setTheme(readTheme());
-  }, []);
+  const theme = useSyncExternalStore(subscribe, readTheme, (): Theme => "dark");
 
   function toggle() {
     const next: Theme = readTheme() === "light" ? "dark" : "light";
@@ -26,7 +29,6 @@ export function MorphToggle() {
     } catch {
       /* storage may be blocked; the theme still applies for this visit */
     }
-    setTheme(next);
   }
 
   return (

@@ -9,13 +9,37 @@
   "stack": [],
   "caseStudy": {},
   "todos": [
-    { "id": "fin-links", "section": "links", "note": "Add the GitHub repository and live demo URLs once they exist." },
-    { "id": "fin-stack", "section": "stack", "note": "List the tools used (models, frameworks, cloud) as they are settled." },
-    { "id": "fin-problem", "section": "problem", "note": "Write the problem this copilot solves, in your own words and without client names." },
+    {
+      "id": "fin-links",
+      "section": "links",
+      "note": "Add the GitHub repository and live demo URLs once they exist."
+    },
+    {
+      "id": "fin-stack",
+      "section": "stack",
+      "note": "List the tools used (models, frameworks, cloud) as they are settled."
+    },
+    {
+      "id": "fin-problem",
+      "section": "problem",
+      "note": "Write the problem this copilot solves, in your own words and without client names."
+    },
     { "id": "fin-built", "section": "built", "note": "Describe what you built so far." },
-    { "id": "fin-architecture", "section": "architecture", "note": "Add the architecture nodes and edges for the diagram." },
-    { "id": "fin-decisions", "section": "decisions", "note": "Add two or three real decisions and their trade-offs." },
-    { "id": "fin-results", "section": "results", "note": "Add results only when you have real numbers." },
+    {
+      "id": "fin-architecture",
+      "section": "architecture",
+      "note": "Add the architecture nodes and edges for the diagram."
+    },
+    {
+      "id": "fin-decisions",
+      "section": "decisions",
+      "note": "Add two or three real decisions and their trade-offs."
+    },
+    {
+      "id": "fin-results",
+      "section": "results",
+      "note": "Add results only when you have real numbers."
+    },
     { "id": "fin-improve", "section": "improve", "note": "Add what you would improve next." }
   ]
 }

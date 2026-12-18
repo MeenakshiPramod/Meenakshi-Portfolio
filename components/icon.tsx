@@ -5,7 +5,15 @@ import { lineIcons } from "@/lib/icons/line";
  * Renders "si:slug" as a brand icon (simple-icons, one colour) or "lucide:Name" as a line icon.
  * Brand marks follow currentColor so they sit in the page palette.
  */
-export function Icon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {
+export function Icon({
+  name,
+  size = 20,
+  className,
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
   const [set, key = ""] = name.split(":");
   if (set === "si") {
     const icon = brandIcons[key];

@@ -43,12 +43,12 @@ export function AskAssistant() {
   return (
     <div>
       <h3 className="display text-2xl">Ask about my work</h3>
-      <p className="text-muted mt-2 max-w-[44ch]">
+      <p className="mt-2 max-w-[44ch] text-muted">
         Answers come only from the content on this site, and cite the section they came from.
         Nothing you type is stored.
       </p>
       <form onSubmit={onSubmit} className="mt-4 space-y-3">
-        <label htmlFor={id} className="mono text-muted block">
+        <label htmlFor={id} className="mono block text-muted">
           Your question
         </label>
         <input
@@ -66,7 +66,7 @@ export function AskAssistant() {
           <div>
             <p className={result.refused ? "text-muted" : ""}>{result.answer}</p>
             {result.citations.length > 0 ? (
-              <ul className="mono text-faint mt-3 flex flex-wrap gap-x-4">
+              <ul className="mono mt-3 flex flex-wrap gap-x-4 text-faint">
                 {result.citations.map((c) => (
                   <li key={c.id}>
                     <Link href={c.href} className="underline underline-offset-4">

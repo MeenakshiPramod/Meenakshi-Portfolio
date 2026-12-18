@@ -4,15 +4,7 @@ import { ArrowRight } from "lucide-react";
 export const variant = "btn-next" as const;
 
 /** Next project: the title shifts right and the arrow disc fills. */
-export function NextLink({
-  href,
-  title,
-  kicker,
-}: {
-  href: string;
-  title: string;
-  kicker: string;
-}) {
+export function NextLink({ href, title, kicker }: { href: string; title: string; kicker: string }) {
   return (
     <Link href={href} className={`btn-base ${variant}`}>
       <span className="btn-next__title block">

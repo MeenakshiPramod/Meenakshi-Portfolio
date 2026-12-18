@@ -14,10 +14,10 @@ export function TimelineRail({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={ref} className="relative pl-6 md:pl-10">
-      <span aria-hidden="true" className="bg-line absolute top-0 bottom-0 left-0 w-px" />
+      <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-line" />
       <m.span
         aria-hidden="true"
-        className="bg-accent absolute top-0 bottom-0 left-0 w-0.5 origin-top"
+        className="absolute top-0 bottom-0 left-0 w-0.5 origin-top bg-accent"
         style={{ scaleY }}
       />
       {children}

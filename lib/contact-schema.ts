@@ -2,7 +2,10 @@ import { z } from "zod";
 
 /** Strips control characters and collapses whitespace so nothing can inject headers or noise. */
 export function cleanLine(value: string): string {
-  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  return value
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export const contactSchema = z.object({

@@ -17,21 +17,35 @@
     "body": "I pick up unfamiliar tools when the work needs them and put them to use quickly.",
     "evidence": [
       { "kind": "experience", "id": "isro", "note": "Learned LabVIEW from scratch within weeks" },
-      { "kind": "certification", "id": "oracle-agentic", "note": "Oracle Agentic AI Foundations, Aug 2026" }
+      {
+        "kind": "certification",
+        "id": "oracle-agentic",
+        "note": "Oracle Agentic AI Foundations, Aug 2026"
+      }
     ]
   },
   {
     "id": "verification",
     "title": "Careful testing and verification",
     "body": "I review and test every change, including code that an AI assistant wrote, before it ships.",
-    "evidence": [{ "kind": "experience", "id": "accumate", "note": "Found critical data-loss bugs through testing" }]
+    "evidence": [
+      {
+        "kind": "experience",
+        "id": "accumate",
+        "note": "Found critical data-loss bugs through testing"
+      }
+    ]
   },
   {
     "id": "ownership",
     "title": "Ownership from idea to deployment",
     "body": "I take a feature or a project from the first idea to something people can use.",
     "evidence": [
-      { "kind": "experience", "id": "accumate", "note": "Owned a major feature from concept to deployment" },
+      {
+        "kind": "experience",
+        "id": "accumate",
+        "note": "Owned a major feature from concept to deployment"
+      },
       { "kind": "project", "id": "aristotle", "note": "From concept to a public live demo" }
     ]
   },
@@ -40,8 +54,16 @@
     "title": "Teamwork",
     "body": "I own my part and build it so the rest of the team can plug into it.",
     "evidence": [
-      { "kind": "project", "id": "defender", "note": "Owned the AI model and backend; teammates built the dashboard, mobile app and SMS alerts" },
-      { "kind": "experience", "id": "accumate", "note": "Contributed ideas to a cross-functional team" }
+      {
+        "kind": "project",
+        "id": "defender",
+        "note": "Owned the AI model and backend; teammates built the dashboard, mobile app and SMS alerts"
+      },
+      {
+        "kind": "experience",
+        "id": "accumate",
+        "note": "Contributed ideas to a cross-functional team"
+      }
     ]
   }
 ]

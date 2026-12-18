@@ -35,8 +35,14 @@
     "facts": [
       { "label": "Based in", "value": "Dubai, UAE" },
       { "label": "Working as", "value": "AI Engineer, AccuMate.ai (remote)" },
-      { "label": "Studying", "value": "MSc Artificial Intelligence and Computer Science, University of Birmingham Dubai (2026 to 2027)" },
-      { "label": "Graduated", "value": "B.Tech Computer Science and Engineering, Cochin University of Science and Technology" },
+      {
+        "label": "Studying",
+        "value": "MSc Artificial Intelligence and Computer Science, University of Birmingham Dubai (2026 to 2027)"
+      },
+      {
+        "label": "Graduated",
+        "value": "B.Tech Computer Science and Engineering, Cochin University of Science and Technology"
+      },
       { "label": "Result", "value": "GPA 9.97/10.0, Rank 1, university topper in Engineering" }
     ]
   },

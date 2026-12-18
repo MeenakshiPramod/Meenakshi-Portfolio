@@ -271,7 +271,7 @@
 }
 /* Dark theme shows the moon: cut-out disc covers the corner, rays hidden. */
 :root:not([data-theme="light"]) .btn-morph__cut {
-  transform: translate(5px, -4px);
+  transform: none;
 }
 :root:not([data-theme="light"]) .btn-morph__rays {
   transform: rotate(-60deg) scale(0.4);

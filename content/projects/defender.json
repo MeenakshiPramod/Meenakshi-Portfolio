@@ -30,8 +30,20 @@
       "caption": "Two inputs meet on the Pi, and one backend serves three interfaces.",
       "nodes": [
         { "id": "image", "label": "Image input", "sub": "object detection", "col": 0, "row": 0.5 },
-        { "id": "audio", "label": "Audio input", "sub": "audio classification", "col": 0, "row": 1.5 },
-        { "id": "pi", "label": "Raspberry Pi", "sub": "YOLO + audio, ONNX to NCNN", "col": 1, "row": 1 },
+        {
+          "id": "audio",
+          "label": "Audio input",
+          "sub": "audio classification",
+          "col": 0,
+          "row": 1.5
+        },
+        {
+          "id": "pi",
+          "label": "Raspberry Pi",
+          "sub": "ONNX to NCNN",
+          "col": 1,
+          "row": 1
+        },
         { "id": "backend", "label": "Backend", "sub": "Flask, Python", "col": 2, "row": 1 },
         { "id": "web", "label": "Web dashboard", "sub": "teammates", "col": 3, "row": 0 },
         { "id": "mobile", "label": "Mobile app", "sub": "teammates", "col": 3, "row": 1 },

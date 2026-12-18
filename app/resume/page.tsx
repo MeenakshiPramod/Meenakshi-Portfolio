@@ -66,11 +66,16 @@ export default function ResumePage() {
             <article key={p.slug} className="mt-3">
               <h3 className="font-bold">
                 {p.title}: {p.subtitle}
-                {p.status === "in-progress" ? <span className="font-normal"> (in progress)</span> : null}
+                {p.status === "in-progress" ? (
+                  <span className="font-normal"> (in progress)</span>
+                ) : null}
               </h3>
               {p.role ? <p className="text-[14px] italic">{p.role}</p> : null}
               <ul className="mt-1 list-disc space-y-1 pl-5 text-[14.5px] leading-snug">
-                {(p.caseStudy.built && p.caseStudy.built.length > 0 ? p.caseStudy.built : [p.summary]).map((b) => (
+                {(p.caseStudy.built && p.caseStudy.built.length > 0
+                  ? p.caseStudy.built
+                  : [p.summary]
+                ).map((b) => (
                   <li key={b}>{b}</li>
                 ))}
               </ul>

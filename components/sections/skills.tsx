@@ -21,10 +21,10 @@ function GroupBlock({ group, skills }: { group: SkillGroup; skills: SkillView[] 
   const selected = skills.find((s) => s.id === selectedId) ?? first;
 
   return (
-    <div className="border-line grid gap-6 border-t py-10 md:grid-cols-12 md:gap-x-6">
+    <div className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-x-6">
       <div className="md:col-span-3">
         <h3 className="display text-2xl md:text-3xl">{group.title}</h3>
-        <p className="text-muted mt-2 max-w-[30ch] text-base">{group.blurb}</p>
+        <p className="mt-2 max-w-[30ch] text-base text-muted">{group.blurb}</p>
       </div>
 
       <div className="md:col-span-9">
@@ -47,7 +47,7 @@ function GroupBlock({ group, skills }: { group: SkillGroup; skills: SkillView[] 
         <div
           id={panelId}
           aria-live="polite"
-          className="border-line bg-panel mt-5 border-l-2 border-l-[var(--accent)] px-5 py-4"
+          className="mt-5 border-l-2 border-line border-l-[var(--accent)] bg-panel px-5 py-4"
         >
           {selected ? (
             <>
@@ -77,12 +77,12 @@ function GroupBlock({ group, skills }: { group: SkillGroup; skills: SkillView[] 
                       ) : (
                         <span className="font-semibold">{u.title}</span>
                       )}
-                      <span className="text-muted block max-w-[64ch]">{u.note}</span>
+                      <span className="block max-w-[64ch] text-muted">{u.note}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-muted mt-3 max-w-[64ch]">
+                <p className="mt-3 max-w-[64ch] text-muted">
                   This is on my resume. A project that shows it will appear here.
                 </p>
               )}

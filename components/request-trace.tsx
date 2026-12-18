@@ -14,9 +14,27 @@ type Step = {
 
 const STEPS: Step[] = [
   { key: "retrieve", title: "Retrieve", desc: "Find the right sources", done: "ok", Icon: Search },
-  { key: "reason", title: "Reason", desc: "Draft an answer from them", done: "ok", Icon: BrainCircuit },
-  { key: "guardrail", title: "Guardrail", desc: "Check access and policy", done: "pass", Icon: ShieldCheck },
-  { key: "approval", title: "Human approval", desc: "A person signs off", done: "approved", Icon: UserCheck },
+  {
+    key: "reason",
+    title: "Reason",
+    desc: "Draft an answer from them",
+    done: "ok",
+    Icon: BrainCircuit,
+  },
+  {
+    key: "guardrail",
+    title: "Guardrail",
+    desc: "Check access and policy",
+    done: "pass",
+    Icon: ShieldCheck,
+  },
+  {
+    key: "approval",
+    title: "Human approval",
+    desc: "A person signs off",
+    done: "approved",
+    Icon: UserCheck,
+  },
 ];
 
 const NODE_H = 76;
@@ -28,11 +46,11 @@ function layout(o: Orientation) {
   if (o === "h") {
     const lefts = [56, 296, 536, 776];
     return {
-      width: 1040,
+      width: 1070,
       height: 140,
       nodeW: 200,
       start: { x: 16, y: 48 },
-      end: { x: 1024, y: 48 },
+      end: { x: 1046, y: 48 },
       nodes: lefts.map((x) => ({ x, y: 10 })),
       statusAt: (n: { x: number; y: number }) => ({ x: n.x + 16, y: n.y + NODE_H + 26 }),
     };
@@ -72,9 +90,13 @@ function Trace({ orientation, step }: { orientation: Orientation; step: number }
   const horizontal = orientation === "h";
 
   // Where a line enters and leaves each node.
-  const entry = g.nodes.map((n) => (horizontal ? { x: n.x, y: n.y + NODE_H / 2 } : { x: n.x + g.nodeW / 2, y: n.y }));
+  const entry = g.nodes.map((n) =>
+    horizontal ? { x: n.x, y: n.y + NODE_H / 2 } : { x: n.x + g.nodeW / 2, y: n.y },
+  );
   const exit = g.nodes.map((n) =>
-    horizontal ? { x: n.x + g.nodeW, y: n.y + NODE_H / 2 } : { x: n.x + g.nodeW / 2, y: n.y + NODE_H },
+    horizontal
+      ? { x: n.x + g.nodeW, y: n.y + NODE_H / 2 }
+      : { x: n.x + g.nodeW / 2, y: n.y + NODE_H },
   );
   const segments = [
     { from: g.start, to: entry[0]! },
@@ -110,20 +132,37 @@ function Trace({ orientation, step }: { orientation: Orientation; step: number }
             y2={seg.to.y}
             strokeWidth={2}
             strokeDasharray={reached ? undefined : "5 5"}
-            style={{ stroke: reached ? "var(--accent)" : "var(--line-strong)", transition: "stroke 400ms ease" }}
+            style={{
+              stroke: reached ? "var(--accent)" : "var(--line-strong)",
+              transition: "stroke 400ms ease",
+            }}
           />
         );
       })}
 
       {/* terminals */}
-      <circle cx={g.start.x} cy={g.start.y} r={5} fill="var(--bg)" stroke="var(--accent)" strokeWidth={2} />
-      <circle cx={g.end.x} cy={g.end.y} r={5} fill={step >= 4 ? "var(--ok)" : "var(--bg)"} stroke={step >= 4 ? "var(--ok)" : "var(--line-strong)"} strokeWidth={2} />
+      <circle
+        cx={g.start.x}
+        cy={g.start.y}
+        r={5}
+        fill="var(--bg)"
+        stroke="var(--accent)"
+        strokeWidth={2}
+      />
+      <circle
+        cx={g.end.x}
+        cy={g.end.y}
+        r={5}
+        fill={step >= 4 ? "var(--ok)" : "var(--bg)"}
+        stroke={step >= 4 ? "var(--ok)" : "var(--line-strong)"}
+        strokeWidth={2}
+      />
       {orientation === "h" ? (
         <>
-          <text className="trace-text-end" x={g.start.x - 2} y={g.start.y - 14}>
+          <text className="trace-text-end" x={2} y={g.start.y - 16}>
             request
           </text>
-          <text className="trace-text-end" x={g.end.x - 34} y={g.end.y - 14}>
+          <text className="trace-text-end" x={g.width - 2} y={g.end.y - 16} textAnchor="end">
             response
           </text>
         </>
@@ -152,18 +191,38 @@ function Trace({ orientation, step }: { orientation: Orientation; step: number }
               height={NODE_H}
               rx={4}
               fill="var(--panel)"
-              style={{ stroke: phase === "pending" ? "var(--line-strong)" : phaseColor[phase], transition: "stroke 400ms ease" }}
+              style={{
+                stroke: phase === "pending" ? "var(--line-strong)" : phaseColor[phase],
+                transition: "stroke 400ms ease",
+              }}
               strokeWidth={1.5}
             />
-            <s.Icon x={n.x + 16} y={n.y + 14} width={22} height={22} strokeWidth={1.6} color="var(--text)" />
+            <s.Icon
+              x={n.x + 16}
+              y={n.y + 14}
+              width={22}
+              height={22}
+              strokeWidth={1.6}
+              color="var(--text)"
+            />
             <text className="trace-text-title" x={n.x + 48} y={n.y + 31}>
               {s.title}
             </text>
             <text className="trace-text-desc" x={n.x + 16} y={n.y + 59}>
               {s.desc}
             </text>
-            <circle cx={st.x + 4} cy={st.y - 4} r={4} style={{ fill: phaseColor[phase], transition: "fill 400ms ease" }} />
-            <text className="trace-text-status" x={st.x + 16} y={st.y} style={{ fill: phaseColor[phase] }}>
+            <circle
+              cx={st.x + 4}
+              cy={st.y - 4}
+              r={4}
+              style={{ fill: phaseColor[phase], transition: "fill 400ms ease" }}
+            />
+            <text
+              className="trace-text-status"
+              x={st.x + 16}
+              y={st.y}
+              style={{ fill: phaseColor[phase] }}
+            >
               status: {statusText(s, phase)}
             </text>
           </g>
@@ -194,18 +253,25 @@ export function RequestTrace() {
   useEffect(() => {
     if (reduce) return;
     let i = 0;
-    setStep(0);
-    const id = setInterval(() => {
-      i += 1;
-      setStep(i);
-      if (i >= 4) clearInterval(id);
-    }, 850);
-    return () => clearInterval(id);
+    let id: ReturnType<typeof setInterval> | undefined;
+    // Start on the next tick so the finished trace is what the server and first paint show.
+    const start = setTimeout(() => {
+      setStep(0);
+      id = setInterval(() => {
+        i += 1;
+        setStep(i);
+        if (i >= 4) clearInterval(id);
+      }, 850);
+    }, 0);
+    return () => {
+      clearTimeout(start);
+      clearInterval(id);
+    };
   }, [reduce]);
 
   return (
-    <figure className="border-line bg-panel border">
-      <div className="border-line mono text-muted flex items-center justify-between gap-4 border-b px-4 py-3">
+    <figure className="border border-line bg-panel">
+      <div className="mono flex flex-col gap-1 border-b border-line px-4 py-3 text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <span>request trace</span>
         <span className="text-faint">illustrative, not live data</span>
       </div>

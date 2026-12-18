@@ -38,17 +38,12 @@ function todoFor(p: Project, s: CaseSection) {
   return p.todos.find((t) => t.section === s);
 }
 
-function Block({
-  id,
-  title,
-  children,
-}: {
-  id: string;
-  title: string;
-  children: React.ReactNode;
-}) {
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="border-line grid gap-6 border-t py-12 md:grid-cols-12 md:gap-x-6 md:py-16">
+    <section
+      aria-labelledby={id}
+      className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-x-6 md:py-16"
+    >
       <h2 id={id} className="display text-3xl md:col-span-3 md:text-4xl">
         {title}
       </h2>
@@ -67,13 +62,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const c = p.caseStudy;
   const index = content.projects.findIndex((x) => x.slug === slug);
   const next = content.projects[(index + 1) % content.projects.length]!;
-  const missing = (["problem", "built", "architecture", "decisions", "results", "improve"] as CaseSection[]).filter(
-    (s) => !hasSection(p, s),
-  );
+  const missing = (
+    ["problem", "built", "architecture", "decisions", "results", "improve"] as CaseSection[]
+  ).filter((s) => !hasSection(p, s));
 
   // Renders a section if it has content, a TODO note in development, or nothing in production.
   const section = (s: CaseSection, title: string, body: React.ReactNode) => {
-    if (hasSection(p, s)) return <Block id={`cs-${s}`} title={title}>{body}</Block>;
+    if (hasSection(p, s))
+      return (
+        <Block id={`cs-${s}`} title={title}>
+          {body}
+        </Block>
+      );
     const todo = todoFor(p, s);
     if (showTodos() && todo) {
       return (
@@ -95,13 +95,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             <MaskedHeading as="h1" className="display text-[clamp(3rem,9vw,7.5rem)]">
               {p.title}
             </MaskedHeading>
-            <p className="display mt-4 text-2xl text-[var(--muted)] [font-stretch:90%] md:text-3xl">{p.subtitle}</p>
+            <p className="display mt-4 text-2xl text-[var(--muted)] [font-stretch:90%] md:text-3xl">
+              {p.subtitle}
+            </p>
           </div>
           <div className="md:col-span-3 md:pt-4">
             {inProgress ? (
-              <p className="mono border-accent text-accent inline-block border px-2.5 py-1">in progress</p>
+              <p className="mono inline-block border border-accent px-2.5 py-1 text-accent">
+                in progress
+              </p>
             ) : null}
-            {p.role ? <p className="mono text-muted mt-3">{p.role}</p> : null}
+            {p.role ? <p className="mono mt-3 text-muted">{p.role}</p> : null}
           </div>
         </header>
 
@@ -120,9 +124,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 </BracketLink>
               ) : null}
             </div>
-            {p.todos.some((t) => t.section === "links") ? <TodoNote id={p.todos.find((t) => t.section === "links")!.id} /> : null}
+            {p.todos.some((t) => t.section === "links") ? (
+              <TodoNote id={p.todos.find((t) => t.section === "links")!.id} />
+            ) : null}
             {p.stack.length > 0 ? (
-              <ul className="mono text-muted mt-5 flex flex-wrap gap-x-5 gap-y-2" aria-label="Tools used">
+              <ul
+                className="mono mt-5 flex flex-wrap gap-x-5 gap-y-2 text-muted"
+                aria-label="Tools used"
+              >
                 {p.stack.map((s) => (
                   <li key={s.label} className="flex items-center gap-1.5">
                     <Icon name={s.icon} size={15} />
@@ -135,9 +144,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </div>
 
         {inProgress && missing.length > 0 && !showTodos() ? (
-          <p className="border-line mt-16 border-t pt-8 max-w-[58ch] text-lg text-[var(--muted)]">
-            This project is in progress. I will write the full case study when it ships, with the problem,
-            the architecture, the decisions and the results.
+          <p className="mt-16 max-w-[58ch] border-t border-line pt-8 text-lg text-[var(--muted)]">
+            This project is in progress. I will write the full case study when it ships, with the
+            problem, the architecture, the decisions and the results.
           </p>
         ) : (
           <div className="mt-16">
@@ -145,7 +154,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               "problem",
               "Problem",
               <div className="max-w-[62ch] space-y-4 text-lg">
-                {c.problem?.map((t) => <p key={t}>{t}</p>)}
+                {c.problem?.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
               </div>,
             )}
             {section(
@@ -153,13 +164,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               "What I built",
               <ul className="max-w-[66ch] space-y-4 text-lg">
                 {c.built?.map((t) => (
-                  <li key={t} className="before:bg-accent relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5">
+                  <li
+                    key={t}
+                    className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5 before:bg-accent"
+                  >
                     {t}
                   </li>
                 ))}
               </ul>,
             )}
-            {section("architecture", "Architecture", c.architecture ? <ArchDiagram arch={c.architecture} title={p.title} /> : null)}
+            {section(
+              "architecture",
+              "Architecture",
+              c.architecture ? <ArchDiagram arch={c.architecture} title={p.title} /> : null,
+            )}
             {section(
               "decisions",
               "Decisions and trade-offs",
@@ -168,7 +186,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                   <li key={d.title}>
                     <h3 className="display text-2xl md:text-3xl">{d.title}</h3>
                     <p className="mt-3 max-w-[62ch] text-lg">{d.body}</p>
-                    <p className="text-muted mt-3 max-w-[62ch]">
+                    <p className="mt-3 max-w-[62ch] text-muted">
                       <span className="mono text-faint">trade-off </span>
                       {d.tradeoff}
                     </p>
@@ -183,7 +201,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 {c.results?.map((r) => (
                   <li key={r.value}>
                     <strong className="display text-2xl md:text-3xl">{r.value}</strong>
-                    <span className="text-muted block">{r.label}</span>
+                    <span className="block text-muted">{r.label}</span>
                   </li>
                 ))}
               </ul>,
@@ -191,9 +209,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             {section(
               "improve",
               "What I would improve",
-              <ul className="text-muted max-w-[62ch] space-y-3 text-lg">
+              <ul className="max-w-[62ch] space-y-3 text-lg text-muted">
                 {c.improve?.map((t) => (
-                  <li key={t} className="before:bg-accent relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5">
+                  <li
+                    key={t}
+                    className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5 before:bg-accent"
+                  >
                     {t}
                   </li>
                 ))}

@@ -51,7 +51,11 @@ export const metadata: Metadata = {
     url: "/",
     locale: "en_GB",
   },
-  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seo.title,
+    description: site.seo.description,
+  },
   robots: { index: true, follow: true },
 };
 
@@ -90,7 +94,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(site, siteUrl())) }}
         />
         {plausible ? (
-          <Script defer data-domain={plausible} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
+          <Script
+            defer
+            data-domain={plausible}
+            src="https://plausible.io/js/script.js"
+            strategy="afterInteractive"
+          />
         ) : null}
       </body>
     </html>

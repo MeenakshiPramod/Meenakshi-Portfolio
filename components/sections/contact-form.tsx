@@ -53,12 +53,19 @@ export function ContactForm({ email }: { email: string }) {
   }
 
   const errors = status.kind === "error" ? (status.fieldErrors ?? {}) : {};
-  const keyState: KeyState = status.kind === "sending" ? "sending" : status.kind === "sent" ? "sent" : "idle";
+  const keyState: KeyState =
+    status.kind === "sending" ? "sending" : status.kind === "sent" ? "sent" : "idle";
 
   return (
-    <form ref={form} onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby="form-status">
+    <form
+      ref={form}
+      onSubmit={onSubmit}
+      noValidate
+      className="space-y-5"
+      aria-describedby="form-status"
+    >
       <div>
-        <label htmlFor="cf-name" className="mono text-muted mb-2 block">
+        <label htmlFor="cf-name" className="mono mb-2 block text-muted">
           Your name
         </label>
         <input
@@ -73,14 +80,14 @@ export function ContactForm({ email }: { email: string }) {
           aria-describedby={errors.name ? "cf-name-err" : undefined}
         />
         {errors.name ? (
-          <p id="cf-name-err" className="text-danger mt-2 text-sm">
+          <p id="cf-name-err" className="mt-2 text-sm text-danger">
             {errors.name}
           </p>
         ) : null}
       </div>
 
       <div>
-        <label htmlFor="cf-email" className="mono text-muted mb-2 block">
+        <label htmlFor="cf-email" className="mono mb-2 block text-muted">
           Your email
         </label>
         <input
@@ -95,14 +102,14 @@ export function ContactForm({ email }: { email: string }) {
           aria-describedby={errors.email ? "cf-email-err" : undefined}
         />
         {errors.email ? (
-          <p id="cf-email-err" className="text-danger mt-2 text-sm">
+          <p id="cf-email-err" className="mt-2 text-sm text-danger">
             {errors.email}
           </p>
         ) : null}
       </div>
 
       <div>
-        <label htmlFor="cf-message" className="mono text-muted mb-2 block">
+        <label htmlFor="cf-message" className="mono mb-2 block text-muted">
           Message
         </label>
         <textarea
@@ -116,7 +123,7 @@ export function ContactForm({ email }: { email: string }) {
           aria-describedby={errors.message ? "cf-message-err" : undefined}
         />
         {errors.message ? (
-          <p id="cf-message-err" className="text-danger mt-2 text-sm">
+          <p id="cf-message-err" className="mt-2 text-sm text-danger">
             {errors.message}
           </p>
         ) : null}
@@ -147,7 +154,7 @@ export function ContactForm({ email }: { email: string }) {
               <m.p
                 key="error"
                 role="alert"
-                className="text-danger flex items-start gap-2"
+                className="flex items-start gap-2 text-danger"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}

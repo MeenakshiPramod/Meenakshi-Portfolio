@@ -42,7 +42,10 @@ const refuse = (): AskResult => ({ answer: REFUSAL, citations: [], refused: true
 
 /** Validates the model's reply: JSON shape, known citations, sane length. Anything else is a refusal. */
 export function parseModelReply(text: string, sources: Chunk[]): AskResult {
-  const cleaned = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  const cleaned = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
   let data: unknown;
   try {
     data = JSON.parse(cleaned);
@@ -52,7 +55,8 @@ export function parseModelReply(text: string, sources: Chunk[]): AskResult {
   if (typeof data !== "object" || data === null) return refuse();
   const { answer, citations, refused } = data as Record<string, unknown>;
   if (refused === true) return refuse();
-  if (typeof answer !== "string" || answer.trim().length === 0 || answer.length > 900) return refuse();
+  if (typeof answer !== "string" || answer.trim().length === 0 || answer.length > 900)
+    return refuse();
   if (!Array.isArray(citations) || citations.length === 0) return refuse();
 
   const known = new Map(sources.map((s) => [s.id, s]));
@@ -69,7 +73,11 @@ export function parseModelReply(text: string, sources: Chunk[]): AskResult {
   };
 }
 
-export async function answerQuestion(rawQuestion: unknown, corpus: Chunk[], opts: AskOptions): Promise<AskResult> {
+export async function answerQuestion(
+  rawQuestion: unknown,
+  corpus: Chunk[],
+  opts: AskOptions,
+): Promise<AskResult> {
   const guard = checkQuestion(rawQuestion);
   if (!guard.ok) return refuse();
 

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Github, Linkedin } from "lucide-react";
 import { BackLink } from "@/components/buttons/back-link";
 import { BracketLink } from "@/components/buttons/bracket-link";
-import { BurgerButton } from "@/components/buttons/burger-button";
 import { DotLink } from "@/components/buttons/dot-link";
 import { DrawLink } from "@/components/buttons/draw-link";
 import { FlipCopy } from "@/components/buttons/flip-copy";
@@ -75,9 +74,9 @@ export default function StyleguidePage() {
     <main id="main" className="pt-16">
       <div className="wrap py-14">
         <h1 className="display text-6xl md:text-8xl">Styleguide</h1>
-        <p className="text-muted mt-4 max-w-[60ch]">
-          Development only. Every button on the site has its own variant. Use the keyboard on each one
-          to check the visible focus ring.
+        <p className="mt-4 max-w-[60ch] text-muted">
+          Development only. Every button on the site has its own variant. Use the keyboard on each
+          one to check the visible focus ring.
         </p>
 
         <section aria-labelledby="sg-buttons" className="mt-16">
@@ -86,11 +85,14 @@ export default function StyleguidePage() {
           </h2>
           <ul className="mt-8">
             {buttonRegistry.map((b) => (
-              <li key={b.id} className="border-line grid items-center gap-4 border-t py-8 md:grid-cols-12 md:gap-x-6">
+              <li
+                key={b.id}
+                className="grid items-center gap-4 border-t border-line py-8 md:grid-cols-12 md:gap-x-6"
+              >
                 <div className="md:col-span-4">
                   <h3 className="display text-2xl">{b.name}</h3>
-                  <p className="mono text-faint mt-1">.{b.variant}</p>
-                  <p className="text-muted mt-1 text-base">{b.usedFor}</p>
+                  <p className="mono mt-1 text-faint">.{b.variant}</p>
+                  <p className="mt-1 text-base text-muted">{b.usedFor}</p>
                 </div>
                 <p className="text-muted md:col-span-3">{b.motion}</p>
                 <div className="md:col-span-5">{demos[b.id]}</div>
@@ -103,11 +105,16 @@ export default function StyleguidePage() {
           <h2 id="sg-colour" className="display text-4xl">
             Colour tokens
           </h2>
-          <p className="text-muted mt-2">Switch theme with the toggle in the header to check both sets.</p>
+          <p className="mt-2 text-muted">
+            Switch theme with the toggle in the header to check both sets.
+          </p>
           <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
             {SWATCHES.map(([token, name]) => (
               <li key={token}>
-                <span className="border-line-strong block h-16 border" style={{ background: `var(--${token})` }} />
+                <span
+                  className="block h-16 border border-line-strong"
+                  style={{ background: `var(--${token})` }}
+                />
                 <p className="mt-2">{name}</p>
                 <p className="mono text-faint">--{token}</p>
               </li>
@@ -123,15 +130,21 @@ export default function StyleguidePage() {
           <p className="mt-4 max-w-[60ch] text-lg">
             Instrument Sans for text. It stays under 80 characters a line so it reads comfortably.
           </p>
-          <p className="mono text-muted mt-4">JetBrains Mono for small labels and status lines.</p>
+          <p className="mono mt-4 text-muted">JetBrains Mono for small labels and status lines.</p>
         </section>
 
         <section aria-labelledby="sg-icons" className="mt-20">
           <h2 id="sg-icons" className="display text-4xl">
             Icons
           </h2>
-          <ul className="text-muted mt-6 flex flex-wrap gap-6">
-            {["si:python", "si:nextdotjs", "si:langchain", "lucide:Fingerprint", "lucide:Cloud"].map((i) => (
+          <ul className="mt-6 flex flex-wrap gap-6 text-muted">
+            {[
+              "si:python",
+              "si:nextdotjs",
+              "si:langchain",
+              "lucide:Fingerprint",
+              "lucide:Cloud",
+            ].map((i) => (
               <li key={i} className="mono flex items-center gap-2">
                 <Icon name={i} size={22} /> {i}
               </li>

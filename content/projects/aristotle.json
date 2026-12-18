@@ -26,7 +26,13 @@
       "caption": "Text in, structured insights out, behind a public interface.",
       "nodes": [
         { "id": "text", "label": "Unstructured text", "sub": "input", "col": 0, "row": 0 },
-        { "id": "agent", "label": "Research agent", "sub": "Gemini API, prompts", "col": 1, "row": 0 },
+        {
+          "id": "agent",
+          "label": "Research agent",
+          "sub": "Gemini API, prompts",
+          "col": 1,
+          "row": 0
+        },
         { "id": "insights", "label": "Structured insights", "sub": "output", "col": 2, "row": 0 },
         { "id": "app", "label": "Streamlit app", "sub": "public live demo", "col": 3, "row": 0 }
       ],

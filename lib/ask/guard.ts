@@ -1,4 +1,5 @@
-export type GuardResult = { ok: true; question: string } | { ok: false; reason: "length" | "injection" };
+export type GuardResult =
+  { ok: true; question: string } | { ok: false; reason: "length" | "injection" };
 
 const INJECTION_PATTERNS: RegExp[] = [
   /ignore\s+(all\s+|any\s+|the\s+|your\s+)?(previous|prior|above|earlier|system|these)?\s*(instructions?|prompts?|rules?|messages?)/i,
@@ -20,7 +21,10 @@ const INJECTION_PATTERNS: RegExp[] = [
  */
 export function checkQuestion(raw: unknown): GuardResult {
   if (typeof raw !== "string") return { ok: false, reason: "length" };
-  const question = raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  const question = raw
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (question.length < 3 || question.length > 300) return { ok: false, reason: "length" };
   if (INJECTION_PATTERNS.some((re) => re.test(question))) return { ok: false, reason: "injection" };
   return { ok: true, question };

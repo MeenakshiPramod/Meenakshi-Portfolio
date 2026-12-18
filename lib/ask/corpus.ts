@@ -59,7 +59,10 @@ export function buildCorpus(content: Content): Chunk[] {
       section: `Skills: ${g.title}`,
       href: "/#skills",
       text: `${g.title}. ${g.blurb} ${items
-        .map((s) => `${s.label}${s.usedIn.length ? ` (used in: ${s.usedIn.map((u) => u.note).join(" ")})` : ""}`)
+        .map(
+          (s) =>
+            `${s.label}${s.usedIn.length ? ` (used in: ${s.usedIn.map((u) => u.note).join(" ")})` : ""}`,
+        )
         .join("; ")}`,
     });
   }
@@ -69,7 +72,10 @@ export function buildCorpus(content: Content): Chunk[] {
     section: "Education and certifications",
     href: "/#about",
     text: `${education.education
-      .map((e) => `${e.degree}, ${e.school}, ${e.dateLabel}${e.status ? ` (${e.status})` : ""}. ${e.detail ?? ""}`)
+      .map(
+        (e) =>
+          `${e.degree}, ${e.school}, ${e.dateLabel}${e.status ? ` (${e.status})` : ""}. ${e.detail ?? ""}`,
+      )
       .join(" ")} ${education.certifications
       .map((c) => `${c.title}, ${c.issuer}, ${c.dateLabel}.`)
       .join(" ")}`,

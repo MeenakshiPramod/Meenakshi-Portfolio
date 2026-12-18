@@ -1,9 +1,9 @@
 import { useId } from "react";
 import type { Architecture } from "@/lib/content/schema";
 
-const COL_W = 176;
+const COL_W = 164;
 const NODE_H = 64;
-const GAP_X = 112;
+const GAP_X = 76;
 const GAP_Y = 44;
 const PAD_X = 8;
 const PAD_Y = 26;
@@ -27,22 +27,44 @@ export function ArchDiagram({ arch, title }: { arch: Architecture; title: string
   };
   const label = (id: string) => arch.nodes.find((n) => n.id === id)?.label ?? id;
 
-  const summary = arch.edges.map((e) => `${label(e.from)} to ${label(e.to)}${e.label ? ` (${e.label})` : ""}`);
+  const summary = arch.edges.map(
+    (e) => `${label(e.from)} to ${label(e.to)}${e.label ? ` (${e.label})` : ""}`,
+  );
 
   return (
     <figure>
-      <div className="border-line bg-panel hidden overflow-x-auto border md:block" tabIndex={0} role="region" aria-label={`${title} architecture diagram`}>
+      <div
+        className="hidden overflow-x-auto border border-line bg-panel md:block"
+        tabIndex={0}
+        role="region"
+        aria-label={`${title} architecture diagram`}
+      >
         <svg
           viewBox={`0 0 ${width} ${height}`}
           width={width}
           height={height}
-          className="mx-auto block h-auto max-w-none min-w-[760px] p-4"
+          className="mx-auto block h-auto w-full min-w-[640px] p-4"
           role="img"
           aria-label={`${title} architecture. ${summary.join(". ")}.`}
         >
           <defs>
-            <marker id={marker} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <marker
+              id={marker}
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path
+                d="M1 1 L9 5 L1 9"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </marker>
           </defs>
 
@@ -54,13 +76,27 @@ export function ArchDiagram({ arch, title }: { arch: Architecture; title: string
             const x2 = b.x;
             const y2 = b.y + NODE_H / 2;
             const midX = x1 + GAP_X / 2;
-            const d = y1 === y2 ? `M${x1} ${y1} H${x2 - 2}` : `M${x1} ${y1} H${midX} V${y2} H${x2 - 2}`;
-            const lx = y1 === y2 ? (x1 + x2) / 2 : (midX + x2) / 2;
+            const d =
+              y1 === y2 ? `M${x1} ${y1} H${x2 - 2}` : `M${x1} ${y1} H${midX} V${y2} H${x2 - 2}`;
+            const straight = y1 === y2;
+            const lx = straight ? (x1 + x2) / 2 : midX + 8;
+            const ly = straight ? y2 - 8 : (y1 + y2) / 2 + 4;
             return (
               <g key={i}>
-                <path d={d} fill="none" stroke="var(--accent)" strokeWidth="1.6" markerEnd={`url(#${marker})`} />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="1.6"
+                  markerEnd={`url(#${marker})`}
+                />
                 {e.label ? (
-                  <text className="arch-edge-label" x={lx} y={y2 - 8} textAnchor="middle">
+                  <text
+                    className="arch-edge-label"
+                    x={lx}
+                    y={ly}
+                    textAnchor={straight ? "middle" : "start"}
+                  >
                     {e.label}
                   </text>
                 ) : null}
@@ -72,7 +108,16 @@ export function ArchDiagram({ arch, title }: { arch: Architecture; title: string
             const p = pos(n.id);
             return (
               <g key={n.id}>
-                <rect x={p.x} y={p.y} width={COL_W} height={NODE_H} rx={3} fill="var(--panel-2)" stroke="var(--line-strong)" strokeWidth="1.5" />
+                <rect
+                  x={p.x}
+                  y={p.y}
+                  width={COL_W}
+                  height={NODE_H}
+                  rx={3}
+                  fill="var(--panel-2)"
+                  stroke="var(--line-strong)"
+                  strokeWidth="1.5"
+                />
                 <text className="arch-node-label" x={p.x + 14} y={p.y + 27}>
                   {n.label}
                 </text>
@@ -85,14 +130,14 @@ export function ArchDiagram({ arch, title }: { arch: Architecture; title: string
         </svg>
       </div>
 
-      <ol className="mono text-muted space-y-2 md:hidden">
+      <ol className="mono space-y-2 text-muted md:hidden">
         {summary.map((line) => (
-          <li key={line} className="border-line border-l-2 border-l-[var(--accent)] pl-3">
+          <li key={line} className="border-l-2 border-line border-l-[var(--accent)] pl-3">
             {line}
           </li>
         ))}
       </ol>
-      <figcaption className="text-muted mt-3 text-base">{arch.caption}</figcaption>
+      <figcaption className="mt-3 text-base text-muted">{arch.caption}</figcaption>
     </figure>
   );
 }

@@ -23,7 +23,8 @@ export function Header({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [spied, setActive] = useState("");
+  const active = pathname === "/" ? spied : "";
   const burger = useRef<HTMLDivElement>(null);
 
   const links = nav.filter((n) => n.href !== "#contact");
@@ -31,10 +32,7 @@ export function Header({
 
   // Scroll-spy: the section crossing the middle of the viewport is "current".
   useEffect(() => {
-    if (pathname !== "/") {
-      setActive("");
-      return;
-    }
+    if (pathname !== "/") return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
@@ -64,16 +62,16 @@ export function Header({
   const close = () => setOpen(false);
 
   return (
-    <header className="no-print border-line bg-bg fixed inset-x-0 top-0 z-50 border-b">
+    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${name}, home`}>
+        <Link href="/" className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="mono border-accent text-accent grid h-9 w-9 place-items-center border"
+            className="mono grid h-9 w-9 place-items-center border border-accent text-accent"
           >
             {initials}
           </span>
-          <span className="display hidden text-xl sm:block">{name}</span>
+          <span className="display sr-only text-xl sm:not-sr-only sm:block">{name}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
@@ -92,12 +90,16 @@ export function Header({
             </div>
           ) : null}
           <div className="md:hidden" ref={burger}>
-            <BurgerButton expanded={open} controls="mobile-nav" onClick={() => setOpen((o) => !o)} />
+            <BurgerButton
+              expanded={open}
+              controls="mobile-nav"
+              onClick={() => setOpen((o) => !o)}
+            />
           </div>
         </div>
       </div>
 
-      <div id="mobile-nav" hidden={!open} className="border-line bg-bg border-t md:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t border-line bg-bg md:hidden">
         <nav aria-label="Primary mobile" className="wrap flex flex-col items-start gap-1 py-5">
           {links.map((n) => (
             <DotLink

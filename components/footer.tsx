@@ -6,11 +6,11 @@ import { Socials } from "./socials";
 export function Footer({ site }: { site: Site }) {
   const links = site.nav.filter((n) => n.href !== "#contact");
   return (
-    <footer className="no-print border-line border-t">
+    <footer className="no-print border-t border-line">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="display text-3xl">{site.name}</p>
-          <p className="text-muted mt-2">
+          <p className="mt-2 text-muted">
             {site.role}, {site.location}
           </p>
         </div>
@@ -30,8 +30,8 @@ export function Footer({ site }: { site: Site }) {
           <Socials github={site.links.github} linkedin={site.links.linkedin} email={site.email} />
         </div>
       </div>
-      <div className="border-line border-t">
-        <p className="wrap mono text-faint py-5">
+      <div className="border-t border-line">
+        <p className="wrap mono py-5 text-faint">
           {new Date().getFullYear()} {site.name}. Built with Next.js.{" "}
           <Link href="/resume" className="underline underline-offset-4">
             Print-friendly resume

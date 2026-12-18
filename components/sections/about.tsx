@@ -6,7 +6,11 @@ import type { EducationFile, Site } from "@/lib/content/schema";
 export function About({ site, education }: { site: Site; education: EducationFile }) {
   return (
     <Section id="about" channel="about" labelledBy="about-title">
-      <MaskedHeading as="h2" id="about-title" className="display max-w-[18ch] text-[clamp(2.4rem,6vw,4.75rem)]">
+      <MaskedHeading
+        as="h2"
+        id="about-title"
+        className="display max-w-[18ch] text-[clamp(2.4rem,6vw,4.75rem)]"
+      >
         {site.about.heading}
       </MaskedHeading>
 
@@ -19,10 +23,10 @@ export function About({ site, education }: { site: Site; education: EducationFil
           ))}
         </div>
 
-        <dl className="border-line divide-line divide-y border-y md:col-span-6 md:col-start-8">
+        <dl className="divide-y divide-line border-y border-line md:col-span-6 md:col-start-8">
           {site.about.facts.map((f) => (
             <div key={f.label} className="grid grid-cols-[6.5rem_1fr] gap-x-4 py-4">
-              <dt className="mono text-faint pt-1">{f.label}</dt>
+              <dt className="mono pt-1 text-faint">{f.label}</dt>
               <dd>{f.value}</dd>
             </div>
           ))}
@@ -31,7 +35,7 @@ export function About({ site, education }: { site: Site; education: EducationFil
 
       <div className="mt-16 grid gap-10 md:grid-cols-12 md:gap-x-6">
         <h3 className="display text-2xl md:col-span-3">Certifications</h3>
-        <ul className="divide-line border-line divide-y border-y md:col-span-9">
+        <ul className="divide-y divide-line border-y border-line md:col-span-9">
           {education.certifications.map((c) => (
             <li
               key={c.id}

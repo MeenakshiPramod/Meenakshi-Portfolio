@@ -1,7 +1,8 @@
 "use client";
 
 import { m, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useMotionAllowed } from "@/lib/use-motion-allowed";
 
 type Tag = "h1" | "h2" | "h3";
 
@@ -22,12 +23,7 @@ export function MaskedHeading({
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const [armed, setArmed] = useState(false);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) setArmed(true);
-  }, []);
+  const armed = useMotionAllowed();
 
   const shown = !armed || inView;
   const words = children.split(" ");
@@ -36,7 +32,7 @@ export function MaskedHeading({
     <Tag ref={ref} id={id} className={className}>
       {words.map((word, i) => (
         <span key={`${word}-${i}`}>
-          <span className="inline-block overflow-hidden pb-[0.14em] align-top -mb-[0.14em]">
+          <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-top">
             <m.span
               className="inline-block"
               initial={false}

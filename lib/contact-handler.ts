@@ -5,7 +5,14 @@ export type ContactResponse =
   | { ok: true }
   | {
       ok: false;
-      code: "bad_request" | "invalid" | "rate_limited" | "not_configured" | "send_failed" | "forbidden" | "too_large";
+      code:
+        | "bad_request"
+        | "invalid"
+        | "rate_limited"
+        | "not_configured"
+        | "send_failed"
+        | "forbidden"
+        | "too_large";
       message: string;
       fieldErrors?: FieldErrors;
       retryAfterSeconds?: number;
@@ -38,7 +45,10 @@ function sameOrigin(req: Request): boolean {
 
 export async function handleContact(req: Request): Promise<Response> {
   if (!sameOrigin(req)) {
-    return json({ ok: false, code: "forbidden", message: "This request did not come from the site." }, 403);
+    return json(
+      { ok: false, code: "forbidden", message: "This request did not come from the site." },
+      403,
+    );
   }
 
   // Rate limit first, so spam never reaches parsing or the email provider.
@@ -52,7 +62,8 @@ export async function handleContact(req: Request): Promise<Response> {
       {
         ok: false,
         code: "rate_limited",
-        message: "Too many messages from this connection. Wait a few minutes, or email me directly.",
+        message:
+          "Too many messages from this connection. Wait a few minutes, or email me directly.",
         retryAfterSeconds: seconds,
       },
       429,
@@ -62,14 +73,20 @@ export async function handleContact(req: Request): Promise<Response> {
 
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) {
-    return json({ ok: false, code: "too_large", message: "That message is too long to send." }, 413);
+    return json(
+      { ok: false, code: "too_large", message: "That message is too long to send." },
+      413,
+    );
   }
 
   let data: unknown;
   try {
     data = JSON.parse(raw);
   } catch {
-    return json({ ok: false, code: "bad_request", message: "The form data could not be read." }, 400);
+    return json(
+      { ok: false, code: "bad_request", message: "The form data could not be read." },
+      400,
+    );
   }
 
   // Honeypot: bots fill the hidden field. Reply with success so they learn nothing.
@@ -126,14 +143,22 @@ export async function handleContact(req: Request): Promise<Response> {
     if (!res.ok) {
       console.error(`[contact] Resend responded with status ${res.status}`);
       return json(
-        { ok: false, code: "send_failed", message: "Your message could not be sent. Please email me directly instead." },
+        {
+          ok: false,
+          code: "send_failed",
+          message: "Your message could not be sent. Please email me directly instead.",
+        },
         502,
       );
     }
   } catch {
     console.error("[contact] Resend request failed");
     return json(
-      { ok: false, code: "send_failed", message: "Your message could not be sent. Please email me directly instead." },
+      {
+        ok: false,
+        code: "send_failed",
+        message: "Your message could not be sent. Please email me directly instead.",
+      },
       502,
     );
   }

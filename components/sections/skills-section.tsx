@@ -20,10 +20,14 @@ export function SkillsSection({ content }: { content: Content }) {
 
   return (
     <Section id="skills" channel="skills" labelledBy="skills-title">
-      <MaskedHeading as="h2" id="skills-title" className="display max-w-[20ch] text-[clamp(2.4rem,6vw,4.75rem)]">
+      <MaskedHeading
+        as="h2"
+        id="skills-title"
+        className="display max-w-[20ch] text-[clamp(2.4rem,6vw,4.75rem)]"
+      >
         What I work with, and where I used it.
       </MaskedHeading>
-      <p className="text-muted mt-6 max-w-[56ch]">
+      <p className="mt-6 max-w-[56ch] text-muted">
         Hover, focus or tap a skill to see the job or project where I used it. Nothing here is rated
         out of ten.
       </p>
@@ -33,16 +37,16 @@ export function SkillsSection({ content }: { content: Content }) {
         {missing ? <TodoNote id="java-c-usage" /> : null}
       </div>
 
-      <div className="border-line mt-6 border-t pt-14">
+      <div className="mt-6 border-t border-line pt-14">
         <h3 className="display text-3xl md:text-4xl">How I work</h3>
-        <p className="text-muted mt-3 max-w-[56ch]">
+        <p className="mt-3 max-w-[56ch] text-muted">
           The skills that travel between projects, each with the work that shows it.
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-0 md:grid-cols-2">
           {content.values.map((v) => (
-            <li key={v.id} className="border-line border-t py-6">
+            <li key={v.id} className="border-t border-line py-6">
               <h4 className="display text-xl md:text-2xl">{v.title}</h4>
-              <p className="text-muted mt-2 max-w-[48ch]">{v.body}</p>
+              <p className="mt-2 max-w-[48ch] text-muted">{v.body}</p>
               <ul className="mt-3 space-y-1.5">
                 {v.evidence.map((e) => {
                   const res = resolveRef(e, content);
