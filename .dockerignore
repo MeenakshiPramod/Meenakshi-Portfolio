@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+shots
+.lighthouse
+references
+~
+*.log
+.next-start.log
