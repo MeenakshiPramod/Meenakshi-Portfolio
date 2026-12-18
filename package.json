@@ -17,7 +17,8 @@
     "check:slop": "node scripts/check-slop.mjs",
     "gate": "npm run lint && npm run typecheck && npm run lint:copy && npm run check:slop && npm run test && npm run build",
     "shots": "node scripts/screenshots.mjs",
-    "a11y": "node scripts/a11y.mjs"
+    "a11y": "node scripts/a11y.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.0.0",
