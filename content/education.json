@@ -1,0 +1,36 @@
+{
+  "education": [
+    {
+      "id": "msc-birmingham",
+      "degree": "MSc, Artificial Intelligence and Computer Science",
+      "school": "University of Birmingham Dubai, UAE",
+      "dateLabel": "Sep 2026 to Sep 2027",
+      "status": "In progress",
+      "detail": null
+    },
+    {
+      "id": "btech-cusat",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "school": "Cochin University of Science and Technology, India",
+      "dateLabel": "2022 to 2026",
+      "status": null,
+      "detail": "GPA 9.97/10.0. Rank 1, university topper in Engineering."
+    }
+  ],
+  "certifications": [
+    {
+      "id": "oracle-agentic",
+      "title": "Agentic AI Certified Foundations Associate",
+      "issuer": "Oracle",
+      "dateLabel": "Aug 2026",
+      "url": "https://catalog-education.oracle.com/pls/certview/sharebadge?id=AEEF207C877492F180035F8CD34E5AA4B8E3DBB4FED0867C75A55F8BBE71F021"
+    },
+    {
+      "id": "aws-genai",
+      "title": "Generative AI with Large Language Models",
+      "issuer": "AWS",
+      "dateLabel": "Mar 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/OEFA60FUXUYR"
+    }
+  ]
+}

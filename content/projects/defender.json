@@ -1,0 +1,77 @@
+{
+  "slug": "defender",
+  "order": 4,
+  "title": "DEFENDER",
+  "subtitle": "Edge AI multi-modal detection system",
+  "status": "shipped",
+  "role": "Team project. I owned the AI model and the backend.",
+  "summary": "Real-time wildlife intrusion detection from images and audio, running on a Raspberry Pi with no GPU.",
+  "links": {
+    "github": "https://github.com/defender-pi/Defender_Web_App"
+  },
+  "stack": [
+    { "label": "YOLO", "icon": "lucide:ScanEye" },
+    { "label": "ONNX", "icon": "si:onnx" },
+    { "label": "NCNN", "icon": "lucide:Cpu" },
+    { "label": "Raspberry Pi", "icon": "si:raspberrypi" },
+    { "label": "Flask", "icon": "si:flask" },
+    { "label": "Python", "icon": "si:python" }
+  ],
+  "caseStudy": {
+    "problem": [
+      "The system detects wildlife intrusion from two signals, images and audio, and it has to run in real time on low-cost hardware with no GPU."
+    ],
+    "built": [
+      "A multi-modal AI model that combines YOLO object detection with audio classification, trained and optimised by me.",
+      "A conversion path from the trained model through ONNX to NCNN, which reaches 150 to 200 ms latency at 4 to 6 FPS on a Raspberry Pi.",
+      "The Flask and Python backend that feeds results to the team's web dashboard, mobile app and SMS alerts. Teammates built those three parts."
+    ],
+    "architecture": {
+      "caption": "Two inputs meet on the Pi, and one backend serves three interfaces.",
+      "nodes": [
+        { "id": "image", "label": "Image input", "sub": "object detection", "col": 0, "row": 0.5 },
+        { "id": "audio", "label": "Audio input", "sub": "audio classification", "col": 0, "row": 1.5 },
+        { "id": "pi", "label": "Raspberry Pi", "sub": "YOLO + audio, ONNX to NCNN", "col": 1, "row": 1 },
+        { "id": "backend", "label": "Backend", "sub": "Flask, Python", "col": 2, "row": 1 },
+        { "id": "web", "label": "Web dashboard", "sub": "teammates", "col": 3, "row": 0 },
+        { "id": "mobile", "label": "Mobile app", "sub": "teammates", "col": 3, "row": 1 },
+        { "id": "sms", "label": "SMS alerts", "sub": "teammates", "col": 3, "row": 2 }
+      ],
+      "edges": [
+        { "from": "image", "to": "pi" },
+        { "from": "audio", "to": "pi" },
+        { "from": "pi", "to": "backend", "label": "results" },
+        { "from": "backend", "to": "web" },
+        { "from": "backend", "to": "mobile" },
+        { "from": "backend", "to": "sms" }
+      ]
+    },
+    "decisions": [
+      {
+        "title": "Real-time AI on a Raspberry Pi with no GPU",
+        "body": "I trained and optimised the multi-modal model, then converted it through ONNX to NCNN so it could run on the Pi.",
+        "tradeoff": "Converting a model for a small device is extra work and ties the pipeline to that conversion path. In exchange the system reaches 150 to 200 ms latency at 4 to 6 FPS on low-cost hardware."
+      },
+      {
+        "title": "One backend as the contract for the team",
+        "body": "I built the Flask backend that feeds the dashboard, the mobile app and the SMS alerts that my teammates built.",
+        "tradeoff": "A shared backend means my API is what three other parts depend on, so changes to it have to be coordinated."
+      }
+    ],
+    "results": [
+      { "value": "150 to 200 ms", "label": "Latency on a Raspberry Pi with no GPU." },
+      { "value": "4 to 6 FPS", "label": "Throughput on the same hardware." }
+    ],
+    "improve": [
+      "Publish detection accuracy for each input next to the latency numbers.",
+      "Test the system on recorded field data, not only on the bench."
+    ]
+  },
+  "todos": [
+    {
+      "id": "review-defender",
+      "section": "other",
+      "note": "Review the decisions, trade-offs and improvement ideas. They are drafted from your resume facts, so edit them to match how you actually reasoned."
+    }
+  ]
+}

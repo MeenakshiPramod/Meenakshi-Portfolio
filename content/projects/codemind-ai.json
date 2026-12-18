@@ -1,0 +1,82 @@
+{
+  "slug": "codemind-ai",
+  "order": 2,
+  "title": "CodeMind AI",
+  "subtitle": "RAG-based codebase intelligence platform",
+  "status": "shipped",
+  "summary": "Ask questions about an unfamiliar codebase and get answers grounded in the code, with direct source references.",
+  "links": {
+    "github": "https://github.com/MeenakshiPramod/Source-Code-Analyzer"
+  },
+  "stack": [
+    { "label": "Hugging Face", "icon": "si:huggingface" },
+    { "label": "ChromaDB", "icon": "lucide:Database" },
+    { "label": "LangChain", "icon": "si:langchain" },
+    { "label": "Groq API", "icon": "lucide:Gauge" },
+    { "label": "Flask", "icon": "si:flask" },
+    { "label": "Next.js", "icon": "si:nextdotjs" },
+    { "label": "TypeScript", "icon": "si:typescript" }
+  ],
+  "caseStudy": {
+    "problem": [
+      "Joining an unfamiliar codebase means reading it line by line before you can help. New team members need answers, and they need to see where each answer came from so they can trust it."
+    ],
+    "built": [
+      "An end-to-end Retrieval-Augmented Generation (RAG) platform that lets anyone ask questions about a codebase, using Hugging Face embeddings and a ChromaDB vector database.",
+      "Flask REST APIs with LangChain and the Groq API, with prompt engineering that grounds every answer in the retrieved code and returns direct source references.",
+      "The Next.js and TypeScript frontend, integrated end to end, so the result is a complete tool published on GitHub rather than a retrieval demo."
+    ],
+    "architecture": {
+      "caption": "Indexing on the top row, a question flowing through the bottom row.",
+      "nodes": [
+        { "id": "code", "label": "Codebase", "sub": "source files", "col": 0, "row": 0 },
+        { "id": "embed", "label": "Embeddings", "sub": "Hugging Face", "col": 1, "row": 0 },
+        { "id": "chroma", "label": "Vector store", "sub": "ChromaDB", "col": 2, "row": 0 },
+        { "id": "ui", "label": "Frontend", "sub": "Next.js, TypeScript", "col": 0, "row": 1 },
+        { "id": "api", "label": "REST API", "sub": "Flask, LangChain", "col": 1, "row": 1 },
+        { "id": "llm", "label": "Model", "sub": "Groq API", "col": 3, "row": 1 }
+      ],
+      "edges": [
+        { "from": "code", "to": "embed" },
+        { "from": "embed", "to": "chroma", "label": "index" },
+        { "from": "ui", "to": "api", "label": "question" },
+        { "from": "api", "to": "chroma", "label": "retrieve" },
+        { "from": "api", "to": "llm", "label": "grounded prompt" }
+      ]
+    },
+    "decisions": [
+      {
+        "title": "Every answer points back to the code",
+        "body": "I used prompt engineering to ground each answer in the retrieved code and to return direct source references.",
+        "tradeoff": "The tool can only answer what retrieval finds. I accepted that limit because an answer a developer can check is worth more than a fluent answer they have to take on trust."
+      },
+      {
+        "title": "A usable tool, not only a retrieval pipeline",
+        "body": "I built the Flask REST APIs and the Next.js frontend myself and wired them together.",
+        "tradeoff": "That is more surface to build and maintain, in exchange for something a new team member can open and use."
+      }
+    ],
+    "results": [
+      {
+        "value": "Cited",
+        "label": "Answers carry direct references to the retrieved code, so they can be checked."
+      },
+      {
+        "value": "Published",
+        "label": "A complete, usable developer-productivity tool, with its source on GitHub."
+      }
+    ],
+    "improve": [
+      "Add a small set of questions with known answers, so I can measure retrieval quality instead of judging it by eye.",
+      "Re-index only the files that change when the repository updates.",
+      "Show the retrieved snippets beside each answer, not only the references."
+    ]
+  },
+  "todos": [
+    {
+      "id": "review-codemind-ai",
+      "section": "other",
+      "note": "Review the decisions, trade-offs and improvement ideas. They are drafted from your resume facts, so edit them to match how you actually reasoned."
+    }
+  ]
+}

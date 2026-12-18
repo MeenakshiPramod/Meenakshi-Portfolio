@@ -1,0 +1,67 @@
+{
+  "slug": "aristotle",
+  "order": 3,
+  "title": "Aristotle",
+  "subtitle": "AI research agent for knowledge extraction",
+  "status": "shipped",
+  "summary": "An autonomous agent that turns unstructured text into structured insights, with a public live demo.",
+  "links": {
+    "github": "https://github.com/MeenakshiPramod/Aristotle-Your-Research-Agent",
+    "demo": "https://aristotle-your-research-agent.streamlit.app/"
+  },
+  "stack": [
+    { "label": "Gemini API", "icon": "si:googlegemini" },
+    { "label": "Streamlit", "icon": "si:streamlit" },
+    { "label": "Python", "icon": "si:python" }
+  ],
+  "caseStudy": {
+    "problem": [
+      "Research starts from unstructured text, and turning it into structured insights by hand takes time."
+    ],
+    "built": [
+      "An autonomous generative AI agent on the Gemini API that turns unstructured text into structured insights, shaped through iterative prompt engineering.",
+      "The Streamlit interface, deployed as a public live demo, so the idea went from concept to something anyone can use."
+    ],
+    "architecture": {
+      "caption": "Text in, structured insights out, behind a public interface.",
+      "nodes": [
+        { "id": "text", "label": "Unstructured text", "sub": "input", "col": 0, "row": 0 },
+        { "id": "agent", "label": "Research agent", "sub": "Gemini API, prompts", "col": 1, "row": 0 },
+        { "id": "insights", "label": "Structured insights", "sub": "output", "col": 2, "row": 0 },
+        { "id": "app", "label": "Streamlit app", "sub": "public live demo", "col": 3, "row": 0 }
+      ],
+      "edges": [
+        { "from": "text", "to": "agent" },
+        { "from": "agent", "to": "insights", "label": "extract" },
+        { "from": "insights", "to": "app", "label": "show" }
+      ]
+    },
+    "decisions": [
+      {
+        "title": "Shape the agent by iterating on prompts",
+        "body": "I designed the agent on the Gemini API and improved it through iterative prompt engineering until unstructured text came out as structured insights.",
+        "tradeoff": "Prompt iteration is fast but hard to measure. That is why the 60% time saving is labelled an estimate."
+      },
+      {
+        "title": "Ship a public demo",
+        "body": "I built the interface in Streamlit and deployed it so anyone can try the agent.",
+        "tradeoff": "Streamlit gets a demo live quickly and limits how far I can customise the interface. I chose reach over polish."
+      }
+    ],
+    "results": [
+      { "value": "About 60%", "label": "Estimated reduction in research time." },
+      { "value": "Live", "label": "Public demo that anyone can open and try." }
+    ],
+    "improve": [
+      "Replace the estimate with a measured number by timing real research tasks with and without the agent.",
+      "Validate the agent's output against a fixed schema so every result has the same shape."
+    ]
+  },
+  "todos": [
+    {
+      "id": "review-aristotle",
+      "section": "other",
+      "note": "Review the decisions, trade-offs and improvement ideas. They are drafted from your resume facts, so edit them to match how you actually reasoned."
+    }
+  ]
+}

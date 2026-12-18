@@ -1,0 +1,62 @@
+[
+  {
+    "id": "site-url",
+    "area": "Deploy",
+    "note": "Set NEXT_PUBLIC_SITE_URL to the real domain. Sitemap, canonical links, Open Graph and JSON-LD use it."
+  },
+  {
+    "id": "resend-env",
+    "area": "Contact form",
+    "note": "Create a Resend account, verify a sending domain, and set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL. Until then the form shows a clear 'not configured' message."
+  },
+  {
+    "id": "resume-pdf",
+    "area": "Resume",
+    "note": "public/Meenakshi-Pramod-Resume.pdf is a copy of your current resume PDF. It contains your phone number. Replace it with a version you are happy to publish, keeping the file name or updating resumeFile in content/site.json."
+  },
+  {
+    "id": "phone-omitted",
+    "area": "Privacy",
+    "note": "Your phone number is deliberately not shown on the site. Add it to content/site.json only if you want it public."
+  },
+  {
+    "id": "logos",
+    "area": "Experience",
+    "note": "Experience entries use plain monogram tiles, not company logos. Add official logos only if you have the right to use them."
+  },
+  {
+    "id": "portrait",
+    "area": "About",
+    "note": "No portrait is used. If you want one, add a photo to public/ and a field to the About section."
+  },
+  {
+    "id": "java-c-usage",
+    "area": "Skills",
+    "note": "Java and C appear on your resume with no project or job attached. Add where you used them to content/skills.json (usedIn) so the hover detail is specific."
+  },
+  {
+    "id": "employer-check",
+    "area": "Content",
+    "note": "Confirm that the AccuMate.ai bullets, taken from your resume, are fine to publish. No client names are used anywhere."
+  },
+  {
+    "id": "job-title",
+    "area": "Content",
+    "note": "Your resume subtitle says 'AI Engineer & Solution Architect'. The site uses 'AI Engineer'. Decide whether to add 'Solution Architect' in content/site.json."
+  },
+  {
+    "id": "demo-links",
+    "area": "Projects",
+    "note": "CodeMind AI and DEFENDER have no live demo on your resume, so only GitHub links are shown. Add a demo URL to the project file if one exists."
+  },
+  {
+    "id": "analytics",
+    "area": "Analytics",
+    "note": "Analytics is off. To enable Plausible, set NEXT_PUBLIC_PLAUSIBLE_DOMAIN."
+  },
+  {
+    "id": "assistant-phase2",
+    "area": "Phase 2",
+    "note": "The 'Ask about my work' assistant is built but off. To try it set FEATURE_ASK_ASSISTANT=true and ANTHROPIC_API_KEY, then review its answers before turning it on for visitors."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "accumate",
+    "role": "AI Engineer",
+    "org": "AccuMate.ai",
+    "monogram": "AM",
+    "location": "Remote",
+    "start": "2026-08",
+    "end": null,
+    "dateLabel": "Aug 2026 to present",
+    "summary": "Client-facing AI engineering: requirements in, working releases out.",
+    "bullets": [
+      "I work directly with clients to turn business requirements into AI-powered features, and I ship each one end to end: frontend, backend and Azure cloud deployment. Clients get working releases, not prototypes.",
+      "I designed a Python rule engine for a recurring scalability problem. The product now handles new customer cases without repeated custom development, which saves engineering time as the client base grows.",
+      "I use AI-assisted development (Claude Code) to deliver LLM features faster, and I review, test and verify every change myself so speed never costs quality.",
+      "I found and fixed critical bugs that would have caused data loss, by testing both AI-generated and hand-written code.",
+      "I took full ownership of a major feature from concept to deployment and designed the system's access-control logic, while contributing ideas to a cross-functional team."
+    ],
+    "tools": ["python", "azure", "claude", "llm"]
+  },
+  {
+    "id": "geojit",
+    "role": "SDE Intern, Security Systems",
+    "org": "Geojit Financial Services Ltd.",
+    "monogram": "GJ",
+    "location": "Kochi, India",
+    "start": "2025-12",
+    "end": "2026-06",
+    "dateLabel": "Dec 2025 to Jun 2026",
+    "summary": "Stronger logins for a financial institution, and uninterrupted threat monitoring.",
+    "bullets": [
+      "I closed a critical phishing vulnerability in a financial institution's workstation logins and cut login time to under 2 seconds. I designed and deployed a FIDO2/WebAuthn system (YubiKey plus biometrics) on a FastAPI backend, so staff got stronger security and a faster experience.",
+      "I migrated and optimised 14+ real-time threat-detection alerts to a newer SIEM version using Apache Spark SQL, so security monitoring stayed uninterrupted."
+    ],
+    "tools": ["fastapi", "apachespark", "fido2"]
+  },
+  {
+    "id": "isro",
+    "role": "Engineering Intern",
+    "org": "Indian Space Research Organisation (ISRO)",
+    "monogram": "IS",
+    "location": "India",
+    "start": "2025-05",
+    "end": "2025-06",
+    "dateLabel": "May to Jun 2025",
+    "summary": "Telemetry for launch vehicle testing.",
+    "bullets": [
+      "I learned LabVIEW from scratch within weeks and built a telemetry system that improved client-server communication efficiency by 80%. That helped launch vehicle testing run faster and more reliably."
+    ],
+    "tools": ["labview"]
+  }
+]

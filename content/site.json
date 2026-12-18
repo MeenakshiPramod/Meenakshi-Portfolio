@@ -1,0 +1,47 @@
+{
+  "name": "Meenakshi Pramod",
+  "initials": "MP",
+  "role": "AI Engineer",
+  "headline": "AI engineer who ships reliable, secure AI for real clients.",
+  "intro": "I'm an AI Engineer at AccuMate.ai and I'm studying for an MSc in Artificial Intelligence and Computer Science at the University of Birmingham Dubai.",
+  "resumeTitle": "AI Engineer | Generative AI, RAG",
+  "resumeSummary": "AI Engineer who turns messy business problems into reliable, secure AI products that save teams time and reduce risk, taking each from client requirement through to deployment. Shipped production AI features for international clients at an AI startup; previously secured a financial institution's logins and built mission-critical telemetry at ISRO. Fast learner and clear communicator, Rank 1 in Engineering, who stays close to where AI is heading.",
+  "location": "Dubai, UAE",
+  "timezone": "Asia/Dubai",
+  "email": "meenakshipramod04@gmail.com",
+  "links": {
+    "linkedin": "https://linkedin.com/in/meenakshi-pramod-8a9711299",
+    "github": "https://github.com/MeenakshiPramod"
+  },
+  "resumeFile": "/Meenakshi-Pramod-Resume.pdf",
+  "seo": {
+    "title": "Meenakshi Pramod | AI Engineer in Dubai",
+    "description": "Meenakshi Pramod is an AI engineer in Dubai who ships reliable, secure AI for real clients: production LLM features, RAG and agents, security and edge AI."
+  },
+  "nav": [
+    { "label": "About", "href": "#about" },
+    { "label": "Experience", "href": "#experience" },
+    { "label": "Skills", "href": "#skills" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Get in touch", "href": "#contact" }
+  ],
+  "about": {
+    "heading": "I build AI that clients can rely on.",
+    "paragraphs": [
+      "I turn messy business problems into AI products that save teams time and reduce risk, and I take each one from the client's requirement through to deployment.",
+      "At AccuMate.ai I work directly with clients and ship AI features end to end: frontend, backend and Azure deployment. Before that I closed a phishing hole in a financial institution's workstation logins at Geojit Financial Services, and I built a telemetry system during an internship at ISRO.",
+      "I learn new tools quickly. At ISRO I learned LabVIEW from scratch within weeks, and I earned the Oracle Agentic AI Foundations certification in August 2026."
+    ],
+    "facts": [
+      { "label": "Based in", "value": "Dubai, UAE" },
+      { "label": "Working as", "value": "AI Engineer, AccuMate.ai (remote)" },
+      { "label": "Studying", "value": "MSc Artificial Intelligence and Computer Science, University of Birmingham Dubai (2026 to 2027)" },
+      { "label": "Graduated", "value": "B.Tech Computer Science and Engineering, Cochin University of Science and Technology" },
+      { "label": "Result", "value": "GPA 9.97/10.0, Rank 1, university topper in Engineering" }
+    ]
+  },
+  "contact": {
+    "heading": "Tell me what you need to ship.",
+    "body": "Send a note about your project or role. I read every message and reply from my own inbox."
+  }
+}

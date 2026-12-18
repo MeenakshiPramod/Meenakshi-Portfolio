@@ -1,0 +1,326 @@
+{
+  "groups": [
+    {
+      "id": "llm",
+      "title": "LLMs, RAG and agents",
+      "blurb": "Production LLM features, retrieval and agents that show their sources."
+    },
+    {
+      "id": "security",
+      "title": "Security and data",
+      "blurb": "Phishing-resistant logins, access control and threat-detection alerts."
+    },
+    {
+      "id": "edge",
+      "title": "Edge AI and telemetry",
+      "blurb": "Models on low-cost hardware and telemetry for test systems."
+    },
+    {
+      "id": "eng",
+      "title": "Engineering",
+      "blurb": "Backends, frontends, cloud and the testing that keeps them honest."
+    }
+  ],
+  "skills": [
+    {
+      "id": "genai",
+      "label": "Generative AI",
+      "group": "llm",
+      "icon": "lucide:Sparkles",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Turned client requirements into AI-powered features and shipped them end to end." },
+        { "kind": "project", "id": "aristotle", "note": "Built an autonomous agent on the Gemini API that turns unstructured text into structured insights." }
+      ]
+    },
+    {
+      "id": "llms",
+      "label": "Large language models",
+      "group": "llm",
+      "icon": "lucide:MessageSquareText",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Deliver LLM features for clients, with every change reviewed and tested by me." },
+        { "kind": "project", "id": "codemind-ai", "note": "Answers questions about a codebase through the Groq API." }
+      ]
+    },
+    {
+      "id": "prompting",
+      "label": "Prompt engineering",
+      "group": "llm",
+      "icon": "lucide:Braces",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Prompts ground every answer in the retrieved code, with direct source references." },
+        { "kind": "project", "id": "aristotle", "note": "Iterated on prompts to get structured insights out of unstructured text." }
+      ]
+    },
+    {
+      "id": "rag",
+      "label": "RAG",
+      "group": "llm",
+      "icon": "lucide:FileSearch",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "End-to-end retrieval-augmented generation over an unfamiliar codebase." }
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "AI agents",
+      "group": "llm",
+      "icon": "lucide:Bot",
+      "usedIn": [
+        { "kind": "project", "id": "aristotle", "note": "Designed an autonomous research agent and deployed it as a public demo." }
+      ]
+    },
+    {
+      "id": "langchain",
+      "label": "LangChain",
+      "group": "llm",
+      "icon": "si:langchain",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Used in the Flask REST APIs that retrieve code and call the model." }
+      ]
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "group": "llm",
+      "icon": "si:huggingface",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Hugging Face embeddings power the code search." }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "label": "Embeddings",
+      "group": "llm",
+      "icon": "lucide:Binary",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Embedded the codebase so questions find the right code." }
+      ]
+    },
+    {
+      "id": "chromadb",
+      "label": "Vector databases (ChromaDB)",
+      "group": "llm",
+      "icon": "lucide:Database",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "ChromaDB stores the embeddings that retrieval searches." }
+      ]
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "group": "llm",
+      "icon": "si:claude",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "AI-assisted development for LLM features, with my own review and testing on every change." }
+      ]
+    },
+    {
+      "id": "fido2",
+      "label": "FIDO2 / WebAuthn",
+      "group": "security",
+      "icon": "lucide:Fingerprint",
+      "usedIn": [
+        { "kind": "experience", "id": "geojit", "note": "Designed and deployed YubiKey and biometric logins that closed a phishing vulnerability." }
+      ]
+    },
+    {
+      "id": "access-control",
+      "label": "Access-control design",
+      "group": "security",
+      "icon": "lucide:LockKeyhole",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Designed the system's access-control logic for a major feature I owned." }
+      ]
+    },
+    {
+      "id": "siem",
+      "label": "SIEM alerts",
+      "group": "security",
+      "icon": "lucide:ShieldCheck",
+      "usedIn": [
+        { "kind": "experience", "id": "geojit", "note": "Migrated and optimised 14+ real-time threat-detection alerts to a newer SIEM version." }
+      ]
+    },
+    {
+      "id": "spark-sql",
+      "label": "Apache Spark SQL",
+      "group": "security",
+      "icon": "si:apachespark",
+      "usedIn": [
+        { "kind": "experience", "id": "geojit", "note": "Used Spark SQL for the alert migration, so monitoring stayed uninterrupted." }
+      ]
+    },
+    {
+      "id": "sql",
+      "label": "SQL",
+      "group": "security",
+      "icon": "lucide:Database",
+      "usedIn": [
+        { "kind": "experience", "id": "geojit", "note": "Wrote Spark SQL for the threat-detection alert migration." }
+      ]
+    },
+    {
+      "id": "yolo",
+      "label": "Computer vision (YOLO)",
+      "group": "edge",
+      "icon": "lucide:ScanEye",
+      "usedIn": [
+        { "kind": "project", "id": "defender", "note": "Trained and optimised the object-detection half of a multi-modal wildlife intrusion detector." }
+      ]
+    },
+    {
+      "id": "edge-ai",
+      "label": "Edge AI",
+      "group": "edge",
+      "icon": "lucide:Cpu",
+      "usedIn": [
+        { "kind": "project", "id": "defender", "note": "Real-time inference on a Raspberry Pi with no GPU: 150 to 200 ms latency at 4 to 6 FPS." }
+      ]
+    },
+    {
+      "id": "onnx-ncnn",
+      "label": "ONNX and NCNN",
+      "group": "edge",
+      "icon": "si:onnx",
+      "usedIn": [
+        { "kind": "project", "id": "defender", "note": "Converted the model through ONNX to NCNN to reach the latency target on a Raspberry Pi." }
+      ]
+    },
+    {
+      "id": "raspberry-pi",
+      "label": "Raspberry Pi",
+      "group": "edge",
+      "icon": "si:raspberrypi",
+      "usedIn": [
+        { "kind": "project", "id": "defender", "note": "The target device for the detection system." }
+      ]
+    },
+    {
+      "id": "labview",
+      "label": "LabVIEW",
+      "group": "edge",
+      "icon": "lucide:Radio",
+      "usedIn": [
+        { "kind": "experience", "id": "isro", "note": "Learned it from scratch within weeks and built a telemetry system that improved client-server communication efficiency by 80%." }
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "group": "eng",
+      "icon": "si:python",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Designed a rule engine so the product handles new customer cases without custom development." },
+        { "kind": "project", "id": "defender", "note": "Built the Flask and Python backend for the detection system." }
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "group": "eng",
+      "icon": "si:openjdk",
+      "usedIn": []
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "group": "eng",
+      "icon": "si:c",
+      "usedIn": []
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "group": "eng",
+      "icon": "si:typescript",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Wrote the frontend and integrated it with the Flask API." }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "label": "Next.js",
+      "group": "eng",
+      "icon": "si:nextdotjs",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Built the Next.js frontend end to end." }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI",
+      "group": "eng",
+      "icon": "si:fastapi",
+      "usedIn": [
+        { "kind": "experience", "id": "geojit", "note": "The backend for the FIDO2/WebAuthn login system." }
+      ]
+    },
+    {
+      "id": "flask",
+      "label": "Flask",
+      "group": "eng",
+      "icon": "si:flask",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Built the REST APIs behind the RAG platform." },
+        { "kind": "project", "id": "defender", "note": "Built the backend that feeds the dashboard, mobile app and SMS alerts." }
+      ]
+    },
+    {
+      "id": "rest",
+      "label": "REST APIs",
+      "group": "eng",
+      "icon": "lucide:Plug",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Flask REST APIs connect the Next.js frontend to retrieval and the model." }
+      ]
+    },
+    {
+      "id": "streamlit",
+      "label": "Streamlit",
+      "group": "eng",
+      "icon": "si:streamlit",
+      "usedIn": [
+        { "kind": "project", "id": "aristotle", "note": "Built the interface and deployed the public live demo." }
+      ]
+    },
+    {
+      "id": "azure",
+      "label": "Azure",
+      "group": "eng",
+      "icon": "lucide:Cloud",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Cloud-hosted deployment for the features I ship to clients." }
+      ]
+    },
+    {
+      "id": "aws",
+      "label": "AWS",
+      "group": "eng",
+      "icon": "lucide:Server",
+      "usedIn": [
+        { "kind": "certification", "id": "aws-genai", "note": "Completed Generative AI with Large Language Models from AWS in March 2025." }
+      ]
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "group": "eng",
+      "icon": "si:git",
+      "usedIn": [
+        { "kind": "project", "id": "codemind-ai", "note": "Source is published on GitHub." },
+        { "kind": "project", "id": "aristotle", "note": "Source is published on GitHub." },
+        { "kind": "project", "id": "defender", "note": "Team project with the source on GitHub." }
+      ]
+    },
+    {
+      "id": "testing",
+      "label": "Automated testing",
+      "group": "eng",
+      "icon": "lucide:FlaskConical",
+      "usedIn": [
+        { "kind": "experience", "id": "accumate", "note": "Testing of AI-generated and hand-written code found critical bugs that would have caused data loss." }
+      ]
+    }
+  ]
+}
