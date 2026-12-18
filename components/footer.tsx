@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Site } from "@/lib/content/schema";
 import { DotLink } from "./buttons/dot-link";
 import { Socials } from "./socials";
@@ -32,10 +31,7 @@ export function Footer({ site }: { site: Site }) {
       </div>
       <div className="border-t border-line">
         <p className="wrap mono py-5 text-faint">
-          {new Date().getFullYear()} {site.name}. Built with Next.js.{" "}
-          <Link href="/resume" className="underline underline-offset-4">
-            Print-friendly resume
-          </Link>
+          {new Date().getFullYear()} {site.name}. Built with Next.js.
         </p>
       </div>
     </footer>
