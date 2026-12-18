@@ -1,6 +1,6 @@
 # Meenakshi Pramod: portfolio
 
-Personal portfolio for Meenakshi Pramod, AI Engineer in Dubai. Concept: **mission control**, a dark-first interface with a light mode and one amber accent. The hero carries a small SVG request trace (retrieve, reason, guardrail, human approval) that reads fully without animation.
+Personal portfolio for Meenakshi Pramod, AI Engineer in Dubai. Concept: **obsidian and citron**, a dark-first, product-grade interface with a light mode and one citron accent. The hero carries a live request trace (retrieve, reason, guardrail, human approval) that reads fully without animation. Extras: a Ctrl or Cmd + K command palette, a pointer-reactive hero, a tool marquee, spotlight cards and a sticky-stack experience section.
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion. All content is typed JSON in `/content`, validated with Zod. No CMS.
 
@@ -120,7 +120,7 @@ Case-study reviews. I wrote these from the resume's bullets. Read each one and c
 
 Run on the production build at the time of writing:
 
-- Lighthouse (mobile and desktop, home, a case study and the resume page): 99 to 100 in Performance, Accessibility, Best Practices and SEO. Home mobile: LCP 1.1 s, CLS 0.
+- Lighthouse (mobile and desktop, home, a case study and the resume page): 98 to 100 in Performance, and 100 in Accessibility, Best Practices and SEO. Home mobile: LCP 1.2 s, CLS 0.
 - axe-core across all pages, both themes, mobile and desktop widths: no violations.
 - Contrast: every text and control pair passes AA in both themes (`scripts/contrast.mjs`).
 

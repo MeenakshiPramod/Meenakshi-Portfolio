@@ -1,6 +1,6 @@
 # Buttons
 
-Every button and link-button has its own shape or motion. There are 18 variants. Each one lives in `components/buttons/`, exports its class name as `variant`, and is registered in `components/buttons/registry.ts`. The styles are in `app/buttons.css`.
+Every button and link-button has its own shape or motion. There are 20 variants. Each one lives in `components/buttons/`, exports its class name as `variant`, and is registered in `components/buttons/registry.ts`. The styles are in `app/buttons.css`.
 
 ## Rules
 
@@ -12,26 +12,28 @@ Every button and link-button has its own shape or motion. There are 18 variants.
 
 ## Variants
 
-| Variant class  | Component       | Used for                       | Motion                                                            |
-| -------------- | --------------- | ------------------------------ | ----------------------------------------------------------------- |
-| `btn-sweep`    | `sweep-button`  | Hero primary action            | A fill sweeps in from the left; the arrow dips.                   |
-| `btn-draw`     | `draw-link`     | Hero and resume page download  | An underline draws across; the arrow nudges down.                 |
-| `btn-key`      | `key-button`    | Contact form submit            | Presses in like a physical key; the sent state stays pressed.     |
-| `btn-brackets` | `bracket-link`  | GitHub, live demo, credentials | Four corner brackets close in around the label.                   |
-| `btn-orbit`    | `orbit-link`    | Social icons                   | The circle tilts and a label appears.                             |
-| `btn-morph`    | `morph-toggle`  | Theme toggle                   | A sun disc slides into a crescent; the rays fold away.            |
-| `btn-dot`      | `dot-link`      | Nav links                      | A dot slides in under the label and stays on the current section. |
-| `btn-ring`     | `ring-button`   | Back to top                    | A ring fills with scroll progress.                                |
-| `btn-notch`    | `notch-link`    | Header call to action          | A notched corner squares off.                                     |
-| `btn-burger`   | `burger-button` | Mobile menu                    | Three bars fold into a cross.                                     |
-| `btn-tile`     | `tile-button`   | Skills grid                    | The icon lifts; the selected tile gets an accent tab.             |
-| `btn-flip`     | `flip-copy`     | Copy email                     | The label flips to "Copied".                                      |
-| `btn-march`    | `march-button`  | Print resume                   | A dashed frame marches.                                           |
-| `btn-slab`     | `slab-link`     | Read case study                | The label slides; a rule extends.                                 |
-| `btn-back`     | `back-link`     | Back to all projects           | The arrow slides left.                                            |
-| `btn-next`     | `next-link`     | Next project                   | The title shifts right; the arrow disc fills.                     |
-| `btn-skip`     | `skip-link`     | Skip to content                | Drops in from the top edge on keyboard focus.                     |
-| `btn-ping`     | `ping-button`   | Assistant (phase 2, flag off)  | A ring pings while an answer is pending.                          |
+| Variant class  | Component       | Used for                          | Motion                                                                                 |
+| -------------- | --------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
+| `btn-sweep`    | `sweep-button`  | Hero primary action               | A pale band sweeps across the citron pill; the arrow drops. Pulled toward the pointer. |
+| `btn-draw`     | `draw-link`     | Hero and resume page download     | An underline draws across; the arrow nudges down.                                      |
+| `btn-key`      | `key-button`    | Contact form submit               | Presses in like a physical key; the sent state stays pressed.                          |
+| `btn-brackets` | `bracket-link`  | GitHub, live demo, credentials    | Four corner brackets close in around the label.                                        |
+| `btn-orbit`    | `orbit-link`    | Social icons                      | The circle tilts and a label appears.                                                  |
+| `btn-morph`    | `morph-toggle`  | Theme toggle                      | A sun disc slides into a crescent; the rays fold away.                                 |
+| `btn-dot`      | `dot-link`      | Nav links                         | A pill slides under the label of the current section.                                  |
+| `btn-ring`     | `ring-button`   | Back to top                       | A ring fills with scroll progress.                                                     |
+| `btn-notch`    | `notch-link`    | Header call to action             | A pill whose corners tighten into a squircle.                                          |
+| `btn-burger`   | `burger-button` | Mobile menu                       | Three bars fold into a cross.                                                          |
+| `btn-tile`     | `tile-button`   | Skills grid                       | The icon lifts; the selected chip gets a citron dot.                                   |
+| `btn-flip`     | `flip-copy`     | Copy email                        | The label flips to "Copied".                                                           |
+| `btn-march`    | `march-button`  | Print resume                      | A dashed frame marches.                                                                |
+| `btn-slab`     | `slab-link`     | Read case study                   | The label slides; a rule extends.                                                      |
+| `btn-back`     | `back-link`     | Back to all projects              | The arrow slides left.                                                                 |
+| `btn-next`     | `next-link`     | Next project                      | The title shifts right; the arrow disc fills.                                          |
+| `btn-skip`     | `skip-link`     | Skip to content                   | Drops in from the top edge on keyboard focus.                                          |
+| `btn-ping`     | `ping-button`   | Assistant (phase 2, flag off)     | A ring pings while an answer is pending.                                               |
+| `btn-seg`      | `seg-tab`       | Skills section tabs               | The selected segment fills with citron; arrow keys move between tabs.                  |
+| `btn-cmd`      | `cmd-button`    | Header, opens the command palette | The keyboard hint key presses down on hover.                                           |
 
 ## Adding a button
 

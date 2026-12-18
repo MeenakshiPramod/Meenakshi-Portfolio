@@ -1,6 +1,8 @@
 # Design decisions
 
-Concept: **mission control**. A calm, dark-first operations room where every status is readable and nothing blinks for no reason. Light mode is a paper-and-ink version of the same system.
+Concept: **obsidian and citron**. A dark-first, product-grade interface: warm near-black surfaces, bone-coloured type, one citron accent, rounded surfaces and pill controls. Light mode is bone paper and ink. The hero still carries the "request trace" (retrieve, reason, guardrail, human approval), now as a live console.
+
+This is the second design. The first was an angular "mission control" look in dark green and amber. It was replaced because it read as static and plain. The anti-slop rules did not change; the motion budget and the surface language did (see below).
 
 ## Skills used, and one that was missing
 
@@ -31,18 +33,32 @@ These run in `npm run gate` and in CI:
 
 The palette is my own, chosen for this site and checked with `scripts/contrast.mjs`. It is not taken from the reference site.
 
-- Dark: background `#0e1513`, panel `#141c19`, text `#e8ece6`, accent sodium amber `#f0a93b`, ok green `#7fd1a0`.
-- Light: background `#edf0ec`, accent text `#8f5a00`, accent fill `#f0a93b`.
-- Control borders use `--line-strong` (`#5b6b64` dark, `#78867e` light) to reach 3:1.
-- One accent only. Green appears only as a status colour in the request trace.
-- Display: Bricolage Grotesque (width axis). Text: Instrument Sans. Mono: JetBrains Mono for labels and status. All self-hosted through `next/font/local`.
+- Dark: background `#08090a`, panel `#0f1213`, raised `#171b1c`, text bone `#f1ede4`, accent citron `#d8f35a`, ok mint `#67e8a5`.
+- Light: background bone `#f2efe7`, panel `#fbfaf5`, text ink `#0e1109`. Accent fills stay citron; accent text becomes deep olive `#4a5d00` to keep 4.5:1.
+- Control borders use `--line-strong` (`#5b676a` dark, `#7b7f72` light) to reach 3:1.
+- One accent only. Mint appears only as a status colour (live dot, "current", trace results).
+- Display: Bricolage Grotesque at full width, tight tracking, for a smoother and more premium headline than the old condensed setting. Text: Instrument Sans. Mono: JetBrains Mono for labels and status. All self-hosted through `next/font/local`.
+- Shape language: 20px card radius, pill controls, 1px hairlines, no heavy shadows.
 
-## Motion budget
+## Motion and surfaces (redesign)
 
-- One hero entrance. It is CSS keyframes (`.settle`), so the name is never hidden and LCP is not delayed.
-- Two scroll moments: the masked heading reveal and the experience rail fill.
-- The request-trace packet is a small looping indicator inside the hero, not a third scroll effect. The trace reads in full with no animation.
-- Everything honours `prefers-reduced-motion` (`lib/use-motion-allowed.ts`, plus CSS media queries).
+The redesign asked for a more dynamic, SaaS-like feel. The earlier limit of one hero entrance and two scroll moments was lifted, and these were added. Each one is decoration over content that is fully readable without it.
+
+- **Hero:** the name rises word by word through a mask (CSS, so LCP is not delayed). A dot field brightens around the pointer. The primary button is pulled toward the pointer. The request trace loops while on screen and fills a log as each stage reports.
+- **Nav:** a floating frosted bar (the one place backdrop blur is used) with a pill that slides under the current section. A thin progress line runs along the top edge.
+- **Command palette:** Ctrl or Cmd + K opens a search-and-jump dialog (sections, case studies, resume, links, copy email, theme). A native `<dialog>` with combobox keyboard handling.
+- **Tool marquee:** a slow, pausable strip of the tools from `content/skills.json`. Real icons only.
+- **Spotlight cards:** a soft light and a 1px ring follow the pointer inside cards.
+- **Experience:** sticky stack. Each job pins under the header and the next slides over it (wide screens only; a plain list on small screens).
+- **Skills:** group tabs with arrow-key navigation, and an inspector that shows where each skill was used.
+- **Projects:** cards with a tilt preview panel that shows each project's real result figures from the resume (no screenshots are invented). The in-progress project says so.
+- **Case studies:** sections as spotlight cards, results as metric tiles.
+
+What stayed banned: purple or blue-to-pink gradients, gradient text, glow blobs and aurora backgrounds, glass card walls, emoji icons, stock photos, fake logos, testimonials or stats, skill percentages, filler copy.
+
+Narrow exceptions in `scripts/check-slop.mjs`, all confined to `app/premium.css`: radial gradients (pointer spotlights, the dot field), linear gradients used only inside a mask (edge fades, the 1px ring cut-out), and one backdrop blur (the nav). The 16 to 24px card radius rule was removed because the new surface language needs it.
+
+Everything honours `prefers-reduced-motion` (`lib/use-motion-allowed.ts` plus CSS media queries): the marquee becomes a static wrapped list, the dot field and tilt stop following, the sticky stack becomes a plain list, and the trace stays on its finished state.
 
 ## Content rules
 

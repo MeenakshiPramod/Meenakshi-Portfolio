@@ -27,12 +27,12 @@ docs/                   plan, design decisions, buttons, deploy
 
 ## Design tokens
 
-- Concept: mission control. Dark first, light mode available.
-- Palette (dark): ink `#0E1513`, panel `#141C19`, line `#2A3732`, text `#E8ECE6`,
-  muted `#A3B0A8`, accent sodium amber `#F0A93B`, status green `#7FD1A0`.
-- Palette (light): paper `#EDF0EC`, panel `#F8FAF7`, line `#C5CEC7`, text `#101715`,
-  muted `#46534C`, accent text `#8F5A00`, accent fill `#F0A93B`.
-- Type: Bricolage Grotesque (display, set condensed), Instrument Sans (text),
+- Concept: obsidian and citron (redesign; the first design was "mission control"). Dark first, light mode available.
+- Palette (dark): ink `#08090a`, panel `#0f1213`, raised `#171b1c`, line `#22282a`, text `#f1ede4`,
+  muted `#aaa8a0`, accent citron `#d8f35a`, status mint `#67e8a5`.
+- Palette (light): bone `#f2efe7`, panel `#fbfaf5`, line `#d8d3c6`, text `#0e1109`,
+  muted `#474a3f`, accent text `#4a5d00`, accent fill `#d8f35a`.
+- Type: Bricolage Grotesque (display, full width), Instrument Sans (text),
   JetBrains Mono (small labels).
 - Grid: 12 columns, 1200px max width, 4px spacing base.
 
