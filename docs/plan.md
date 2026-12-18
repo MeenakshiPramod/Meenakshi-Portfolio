@@ -45,23 +45,23 @@ Every missing fact is a `todo` with an id that must appear in `README.md`.
 
 ## Button list (each has its own variant)
 
-| Button | Variant class | Behaviour |
-| --- | --- | --- |
-| View work | `btn-sweep` | fill sweeps in from the left |
-| Download resume | `btn-draw` | underline draws, arrow nudges |
-| Send message | `btn-key` | presses in like a key, sent state |
-| Project links | `btn-brackets` | corner brackets reveal |
-| Social icons | `btn-orbit` | circle tilts, label appears |
-| Theme toggle | `btn-morph` | sun and moon morph |
-| Nav links | `btn-dot` | dot slides under the label |
-| Back to top | `btn-ring` | ring fills with scroll progress |
-| Get in touch (nav) | `btn-notch` | notched corner squares off |
-| Menu (mobile) | `btn-burger` | bars fold into a cross |
-| Skill tiles | `btn-tile` | icon lifts, selected tile gets a tab |
-| Copy email | `btn-flip` | label flips to Copied |
-| Print resume | `btn-march` | dashed border marches |
-| Case study link | `btn-slab` | label slides, rule extends |
-| Back link | `btn-back` | arrow slides left |
-| Next project | `btn-next` | title shifts, arrow follows |
-| Skip link | `btn-skip` | drops in from the top on focus |
-| Ask assistant send | `btn-ping` | ring ping while waiting (flag only) |
+| Button             | Variant class  | Behaviour                            |
+| ------------------ | -------------- | ------------------------------------ |
+| View work          | `btn-sweep`    | fill sweeps in from the left         |
+| Download resume    | `btn-draw`     | underline draws, arrow nudges        |
+| Send message       | `btn-key`      | presses in like a key, sent state    |
+| Project links      | `btn-brackets` | corner brackets reveal               |
+| Social icons       | `btn-orbit`    | circle tilts, label appears          |
+| Theme toggle       | `btn-morph`    | sun and moon morph                   |
+| Nav links          | `btn-dot`      | dot slides under the label           |
+| Back to top        | `btn-ring`     | ring fills with scroll progress      |
+| Get in touch (nav) | `btn-notch`    | notched corner squares off           |
+| Menu (mobile)      | `btn-burger`   | bars fold into a cross               |
+| Skill tiles        | `btn-tile`     | icon lifts, selected tile gets a tab |
+| Copy email         | `btn-flip`     | label flips to Copied                |
+| Print resume       | `btn-march`    | dashed border marches                |
+| Case study link    | `btn-slab`     | label slides, rule extends           |
+| Back link          | `btn-back`     | arrow slides left                    |
+| Next project       | `btn-next`     | title shifts, arrow follows          |
+| Skip link          | `btn-skip`     | drops in from the top on focus       |
+| Ask assistant send | `btn-ping`     | ring ping while waiting (flag only)  |
