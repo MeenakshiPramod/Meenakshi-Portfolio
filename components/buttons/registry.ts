@@ -21,6 +21,8 @@ import { variant as back } from "./back-link";
 import { variant as next } from "./next-link";
 import { variant as skip } from "./skip-link";
 import { variant as ping } from "./ping-button";
+import { variant as seg } from "./seg-tab";
+import { variant as cmd } from "./cmd-button";
 
 export type ButtonEntry = {
   id: string;
@@ -37,7 +39,8 @@ export const buttonRegistry: ButtonEntry[] = [
     name: "View work",
     variant: sweep,
     usedFor: "Hero primary action",
-    motion: "A fill sweeps in from the left; the arrow dips.",
+    motion:
+      "A pale band sweeps across the citron pill; the arrow drops. Pulled toward the pointer.",
     file: "sweep-button.tsx",
   },
   {
@@ -85,7 +88,7 @@ export const buttonRegistry: ButtonEntry[] = [
     name: "Nav links",
     variant: dot,
     usedFor: "Header and footer",
-    motion: "A dot slides in under the label and stays on the current section.",
+    motion: "A pill slides under the label of the current section.",
     file: "dot-link.tsx",
   },
   {
@@ -101,7 +104,7 @@ export const buttonRegistry: ButtonEntry[] = [
     name: "Get in touch",
     variant: notch,
     usedFor: "Header call to action",
-    motion: "A notched corner squares off.",
+    motion: "A pill whose corners tighten into a squircle.",
     file: "notch-link.tsx",
   },
   {
@@ -117,7 +120,7 @@ export const buttonRegistry: ButtonEntry[] = [
     name: "Skill tile",
     variant: tile,
     usedFor: "Skills grid",
-    motion: "The icon lifts; the selected tile gets an accent tab.",
+    motion: "The icon lifts; the selected chip gets a citron dot.",
     file: "tile-button.tsx",
   },
   {
@@ -175,5 +178,21 @@ export const buttonRegistry: ButtonEntry[] = [
     usedFor: "Assistant, only when the flag is on",
     motion: "A ring pings while an answer is pending.",
     file: "ping-button.tsx",
+  },
+  {
+    id: "seg",
+    name: "Skill group tabs",
+    variant: seg,
+    usedFor: "Skills section",
+    motion: "The selected segment fills with citron; arrow keys move between tabs.",
+    file: "seg-tab.tsx",
+  },
+  {
+    id: "cmd",
+    name: "Search",
+    variant: cmd,
+    usedFor: "Header, opens the command palette",
+    motion: "The keyboard hint key presses down on hover.",
+    file: "cmd-button.tsx",
   },
 ];

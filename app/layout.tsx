@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MotionProvider } from "@/components/motion-provider";
 import { RingButton } from "@/components/buttons/ring-button";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SkipLink } from "@/components/buttons/skip-link";
 import { loadContent } from "@/lib/content";
 import { personJsonLd } from "@/lib/seo";
@@ -34,7 +35,7 @@ const mono = localFont({
   preload: false,
 });
 
-const { site } = loadContent();
+const { site, projects } = loadContent();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -61,8 +62,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0e1513" },
-    { media: "(prefers-color-scheme: light)", color: "#edf0ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090a" },
+    { media: "(prefers-color-scheme: light)", color: "#f2efe7" },
   ],
 };
 
@@ -84,7 +85,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <MotionProvider>
           <SkipLink />
-          <Header nav={site.nav} name={site.name} initials={site.initials} />
+          <ScrollProgress />
+          <Header
+            nav={site.nav}
+            name={site.name}
+            initials={site.initials}
+            palette={{
+              email: site.email,
+              github: site.links.github,
+              linkedin: site.links.linkedin,
+              resumeFile: site.resumeFile,
+              projects: projects.map((p) => ({ slug: p.slug, title: p.title })),
+            }}
+          />
           {children}
           <Footer site={site} />
           <RingButton />

@@ -14,42 +14,50 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 1. View work: outlined, then a fill sweeps in from the left. */
+/* 1. View work: a citron pill; a pale band sweeps across it and the arrow drops. */
 .btn-sweep {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 26px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 14px 0 28px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
   overflow: hidden;
   isolation: isolate;
-  transition: color 260ms ease;
 }
 .btn-sweep::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
   z-index: -1;
-  background: var(--accent-fill);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.btn-sweep:hover,
-.btn-sweep:focus-visible {
-  color: var(--on-accent);
+  width: 45%;
+  background: rgb(255 255 255 / 0.45);
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .btn-sweep:hover::before,
 .btn-sweep:focus-visible::before {
-  transform: scaleX(1);
+  transform: translateX(260%) skewX(-18deg);
+}
+.btn-sweep__disc {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--on-accent);
+  color: var(--accent-fill);
 }
 .btn-sweep svg {
   transition: transform 260ms ease;
 }
-.btn-sweep:hover svg {
+.btn-sweep:hover svg,
+.btn-sweep:focus-visible svg {
   transform: translateY(3px);
 }
 
@@ -106,7 +114,7 @@
   min-height: 56px;
   padding: 0 30px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--accent-fill);
   color: var(--on-accent);
   box-shadow:
@@ -148,9 +156,10 @@
 }
 .btn-brackets__c {
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   border: 0 solid var(--accent);
+  border-radius: 4px;
   opacity: 0;
   transition:
     opacity 180ms ease,
@@ -215,8 +224,9 @@
   top: calc(100% + 8px);
   left: 50%;
   transform: translate(-50%, -4px) rotate(14deg);
-  padding: 3px 8px;
+  padding: 4px 10px;
   border: 1px solid var(--line-strong);
+  border-radius: 8px;
   background: var(--panel);
   color: var(--text);
   font-family: var(--font-mono);
@@ -289,41 +299,47 @@
   opacity: 1;
 }
 
-/* 7. Nav links: a dot slides in under the label; it stays for the active section. */
+/* 7. Nav links: the label brightens; in the header a pill slides under the active section. */
 .btn-dot {
   position: relative;
+  z-index: 1;
   display: inline-block;
-  padding: 10px 2px 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
   color: var(--muted);
   transition: color 200ms ease;
-}
-.btn-dot::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--accent);
-  opacity: 0;
-  transform: translateX(-10px);
-  transition:
-    transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 200ms ease,
-    left 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .btn-dot:hover,
 .btn-dot:focus-visible,
 .btn-dot[aria-current="true"] {
   color: var(--text);
 }
-.btn-dot:hover::after,
-.btn-dot:focus-visible::after,
-.btn-dot[aria-current="true"]::after {
-  opacity: 1;
-  left: 50%;
-  transform: translateX(-50%);
+.btn-dot[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--panel-2);
+}
+/* Slide indicator the header positions under the active link (replaces the per-link pill). */
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  transition:
+    transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 200ms ease;
+  pointer-events: none;
+}
+.nav-pill ~ .btn-dot[aria-current="true"]::before,
+.has-pill .btn-dot[aria-current="true"]::before {
+  display: none;
 }
 
 /* 8. Back to top: a ring that fills as the page scrolls. */
@@ -362,26 +378,24 @@
   transform: translateY(-3px);
 }
 
-/* 9. Get in touch (nav): a notched corner that squares off on hover. */
+/* 9. Get in touch (nav): a pill whose corners tighten into a squircle on hover. */
 .btn-notch {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 20px;
+  border-radius: 999px;
   background: var(--accent-fill);
   color: var(--on-accent);
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  transition: clip-path 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition:
+    border-radius 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 260ms ease;
 }
 .btn-notch:hover,
 .btn-notch:focus-visible {
-  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
-}
-/* clip-path hides the outline, so draw the focus ring inside the shape too. */
-.btn-notch:focus-visible {
-  outline: 2px solid var(--on-accent);
-  outline-offset: -5px;
+  border-radius: 14px;
+  transform: translateY(-1px);
 }
 
 /* 10. Menu (mobile): the bars fold into a cross. */
@@ -391,7 +405,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border-radius: 14px;
   background: transparent;
   color: var(--text);
 }
@@ -440,9 +454,9 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  padding: 0 14px 0 12px;
+  padding: 0 16px 0 12px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--panel);
   color: var(--muted);
   font-weight: 500;
@@ -467,20 +481,23 @@
 .btn-tile::before {
   content: "";
   position: absolute;
-  top: -1px;
-  left: 10px;
-  width: 0;
-  height: 3px;
-  background: var(--accent);
-  transition: width 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  top: 50%;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  transform: translateY(-50%) scale(0);
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .btn-tile[aria-pressed="true"] {
+  padding-right: 28px;
   border-color: var(--accent);
   color: var(--text);
   background: var(--panel-2);
 }
 .btn-tile[aria-pressed="true"]::before {
-  width: 22px;
+  transform: translateY(-50%) scale(1);
 }
 .btn-tile[aria-pressed="true"] svg {
   color: var(--accent);
@@ -550,6 +567,7 @@
 .btn-march__frame rect {
   width: calc(100% - 1.5px);
   height: calc(100% - 1.5px);
+  rx: 14px;
   fill: none;
   stroke: var(--line-strong);
   stroke-width: 1.5;
@@ -662,6 +680,7 @@
   left: 16px;
   z-index: 100;
   padding: 14px 20px;
+  border-radius: 0 0 14px 14px;
   background: var(--accent-fill);
   color: var(--on-accent);
   transform: translateY(-120%);
@@ -714,4 +733,66 @@
 .btn-ping:disabled {
   cursor: default;
   opacity: 0.7;
+}
+
+/* 19. Section tabs (skills): a segmented control; the selected segment lifts into a citron pill. */
+.btn-seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  transition:
+    color 220ms ease,
+    background 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.btn-seg:hover {
+  color: var(--text);
+}
+.btn-seg[aria-selected="true"] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+.btn-seg__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.btn-seg[aria-selected="true"] .btn-seg__count {
+  color: var(--on-accent);
+}
+
+/* 20. Search (header): a field-shaped trigger with a keyboard hint; the hint key presses on hover. */
+.btn-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 8px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  transition:
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.btn-cmd .kbd {
+  transition:
+    transform 160ms ease,
+    border-color 200ms ease;
+}
+.btn-cmd:hover,
+.btn-cmd:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.btn-cmd:hover .kbd,
+.btn-cmd:focus-visible .kbd {
+  transform: translateY(1px);
+  border-color: var(--accent);
 }

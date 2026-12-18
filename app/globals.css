@@ -2,45 +2,48 @@
 @source "../app";
 @source "../components";
 @import "./buttons.css";
+@import "./premium.css";
 
 /*
- * Mission-control tokens. Dark is the default; [data-theme="light"] overrides.
- * Contrast ratios are checked by scripts/contrast.mjs (all text pairs >= 4.5:1).
+ * "Obsidian and citron" tokens. Dark is the default; [data-theme="light"] is bone paper and ink.
+ * One accent (citron). Contrast ratios are checked by scripts/contrast.mjs.
  */
 :root {
   color-scheme: dark;
-  --bg: #0e1513;
-  --panel: #141c19;
-  --panel-2: #1b2521;
-  --line: #2a3732;
-  --line-strong: #5b6b64;
-  --text: #e8ece6;
-  --muted: #a3b0a8;
-  --faint: #8b9a92;
-  --accent: #f0a93b; /* sodium amber, used for text, lines, focus */
-  --accent-fill: #f0a93b; /* amber, used as a fill behind dark text */
-  --on-accent: #1a1100;
-  --key-edge: #9a6a12;
-  --ok: #7fd1a0;
+  --bg: #08090a;
+  --panel: #0f1213;
+  --panel-2: #171b1c;
+  --line: #22282a;
+  --line-strong: #5b676a;
+  --text: #f1ede4;
+  --muted: #aaa8a0;
+  --faint: #8f8d86;
+  --accent: #d8f35a; /* citron: text, lines, focus */
+  --accent-fill: #d8f35a; /* citron behind dark text */
+  --on-accent: #0c1000;
+  --key-edge: #8da12a;
+  --ok: #67e8a5;
   --danger: #ff8f7a;
-  --guide: color-mix(in srgb, var(--text) 6%, transparent);
+  --guide: color-mix(in srgb, var(--text) 5%, transparent);
+  --r-card: 20px;
+  --r-ctl: 14px;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #edf0ec;
-  --panel: #f8faf7;
-  --panel-2: #e3e8e2;
-  --line: #c5cec7;
-  --line-strong: #78867e;
-  --text: #101715;
-  --muted: #46534c;
-  --faint: #5a6760;
-  --accent: #8f5a00;
-  --accent-fill: #f0a93b;
-  --on-accent: #1a1100;
-  --key-edge: #8a5a07;
-  --ok: #1d6b3f;
+  --bg: #f2efe7;
+  --panel: #fbfaf5;
+  --panel-2: #e8e4d9;
+  --line: #d8d3c6;
+  --line-strong: #7b7f72;
+  --text: #0e1109;
+  --muted: #474a3f;
+  --faint: #5a5e50;
+  --accent: #4a5d00;
+  --accent-fill: #d8f35a;
+  --on-accent: #0c1000;
+  --key-edge: #8da12a;
+  --ok: #1b6b43;
   --danger: #b3321b;
   --guide: color-mix(in srgb, var(--text) 7%, transparent);
 }
@@ -66,7 +69,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -89,7 +92,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 .wrap {
@@ -101,16 +104,15 @@ body {
 
 .section {
   position: relative;
-  padding-block: clamp(72px, 11vw, 150px);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(72px, 10vw, 140px);
 }
 
 /* Type */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-stretch: 80%;
-  letter-spacing: -0.015em;
+  font-weight: 650;
+  font-stretch: 100%;
+  letter-spacing: -0.035em;
   line-height: 0.98;
   text-wrap: balance;
 }
@@ -125,48 +127,7 @@ body {
   max-width: 62ch;
 }
 
-/* Section scaffold: a console-style channel name in the margin, content on the grid. */
-.channel {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--faint);
-}
-
-.channel::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border: 1px solid var(--accent);
-  vertical-align: baseline;
-}
-
-/* Twelve faint column guides behind the page, like a plotting grid. */
-.grid-guides {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.grid-guides > div {
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-@media (min-width: 768px) {
-  .grid-guides > div {
-    grid-template-columns: repeat(12, 1fr);
-  }
-}
-.grid-guides span {
-  border-left: 1px solid var(--guide);
-}
-.grid-guides span:last-child {
-  border-right: 1px solid var(--guide);
-}
-
-/* Hero entrance: supporting content settles in once. The name is never hidden (LCP). */
+/* Hero entrance: supporting content settles in once. The name rises through a mask. */
 @keyframes settle {
   from {
     opacity: 0;
@@ -182,10 +143,19 @@ body {
   animation-delay: calc(var(--i, 0) * 70ms + 120ms);
 }
 
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 /* Request trace */
 .trace-text-title {
   font-family: var(--font-display);
-  font-stretch: 85%;
+  font-stretch: 100%;
   font-weight: 650;
   font-size: 17px;
   fill: var(--text);
@@ -208,6 +178,7 @@ body {
 /* TODO notes: only rendered in development or when NEXT_PUBLIC_SHOW_TODOS=true */
 .todo-note {
   border: 1px dashed var(--accent);
+  border-radius: 10px;
   color: var(--accent);
   padding: 8px 12px;
   font-family: var(--font-mono);
@@ -218,9 +189,9 @@ body {
 /* Architecture diagram */
 .arch-node-label {
   font-family: var(--font-display);
-  font-stretch: 85%;
+  font-stretch: 100%;
   font-weight: 650;
-  font-size: 16px;
+  font-size: 15px;
   fill: var(--text);
 }
 .arch-node-sub {
@@ -239,11 +210,17 @@ body {
   width: 100%;
   background: var(--panel);
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  padding: 12px 14px;
+  border-radius: 12px;
+  padding: 13px 16px;
   color: var(--text);
   font: inherit;
   font-size: 1rem;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
 }
 .field::placeholder {
   color: var(--faint);
@@ -253,6 +230,7 @@ body {
 }
 .field:focus-visible {
   outline-offset: 1px;
+  border-color: var(--accent);
 }
 
 .sr-only-hp {
@@ -271,7 +249,7 @@ body {
   --muted: #333333;
   --faint: #555555;
   --line: #cccccc;
-  --accent: #7a4d00;
+  --accent: #3d4d00;
   background: #ffffff;
   color: #111111;
 }

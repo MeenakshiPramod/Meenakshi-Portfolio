@@ -1,8 +1,8 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { BrainCircuit, Search, ShieldCheck, UserCheck, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Step = {
   key: string;
@@ -189,8 +189,8 @@ function Trace({ orientation, step }: { orientation: Orientation; step: number }
               y={n.y}
               width={g.nodeW}
               height={NODE_H}
-              rx={4}
-              fill="var(--panel)"
+              rx={16}
+              fill="var(--panel-2)"
               style={{
                 stroke: phase === "pending" ? "var(--line-strong)" : phaseColor[phase],
                 transition: "stroke 400ms ease",
@@ -241,38 +241,57 @@ function Trace({ orientation, step }: { orientation: Orientation; step: number }
   );
 }
 
+const LOG: { key: string; verb: string; text: string }[] = [
+  { key: "retrieve", verb: "retrieve", text: "matched the sources this question needs" },
+  { key: "reason", verb: "reason", text: "drafted an answer from those sources only" },
+  { key: "guardrail", verb: "guardrail", text: "access and policy checks passed" },
+  { key: "approval", verb: "approval", text: "a person reviewed it and signed off" },
+];
+
 /**
- * The hero's signature element: a request moving through retrieve, reason, guardrail and human approval.
- * The server markup shows the finished trace, so it reads without animation. With motion allowed,
- * the trace runs once from the start after hydration; with reduced motion it stays finished.
+ * The hero's signature element: a request moving through retrieve, reason, guardrail and human approval,
+ * with a log that fills as each stage reports. The server markup shows the finished trace, so it reads
+ * without animation. With motion allowed it loops while on screen; with reduced motion it stays finished.
  */
 export function RequestTrace() {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "0px 0px -10% 0px" });
   const [step, setStep] = useState(4);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !inView) return;
     let i = 0;
-    let id: ReturnType<typeof setInterval> | undefined;
-    // Start on the next tick so the finished trace is what the server and first paint show.
-    const start = setTimeout(() => {
-      setStep(0);
-      id = setInterval(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tick = () => {
+      setStep(i);
+      if (i < 4) {
         i += 1;
-        setStep(i);
-        if (i >= 4) clearInterval(id);
-      }, 850);
-    }, 0);
-    return () => {
-      clearTimeout(start);
-      clearInterval(id);
+        timer = setTimeout(tick, 900);
+      } else {
+        // Hold the finished trace, then run it again.
+        timer = setTimeout(() => {
+          i = 0;
+          tick();
+        }, 3400);
+      }
     };
-  }, [reduce]);
+    // Start on the next tick so the finished trace is what the server and first paint show.
+    timer = setTimeout(tick, 0);
+    return () => clearTimeout(timer);
+  }, [reduce, inView]);
 
   return (
-    <figure className="border border-line bg-panel">
-      <div className="mono flex flex-col gap-1 border-b border-line px-4 py-3 text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <span>request trace</span>
+    <figure ref={ref} className="card overflow-hidden">
+      <div className="mono flex flex-col gap-1 border-b border-line px-5 py-3.5 text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <span className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-ok"
+            style={{ opacity: step < 4 ? 1 : 0.5 }}
+          />
+          agent.trace
+        </span>
         <span className="text-faint">illustrative, not live data</span>
       </div>
       <div className="px-4 py-6 md:px-6 md:py-8">
@@ -282,6 +301,22 @@ export function RequestTrace() {
         <div className="mx-auto max-w-[340px] md:hidden">
           <Trace orientation="v" step={step} />
         </div>
+      </div>
+      <div
+        aria-hidden="true"
+        className="mono hidden min-h-[132px] border-t border-line bg-bg/60 px-5 py-4 text-[0.8rem] leading-7 md:block"
+      >
+        {LOG.map((l, i) =>
+          step >= i ? (
+            <p key={l.key} className="settle" style={{ "--i": 0 } as React.CSSProperties}>
+              <span style={{ color: phaseColor[step > i ? "done" : "active"] }}>
+                {step > i ? "✓" : "›"}
+              </span>{" "}
+              <span className="text-ink">{l.verb.padEnd(10, "\u00a0")}</span>
+              <span className="text-muted">{l.text}</span>
+            </p>
+          ) : null,
+        )}
       </div>
       <figcaption className="sr-only">
         How I design an LLM feature: retrieve the right sources, reason over them, check the result

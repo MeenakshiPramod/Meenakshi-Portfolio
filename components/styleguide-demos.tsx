@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { BurgerButton } from "./buttons/burger-button";
+import { CmdButton } from "./buttons/cmd-button";
+import { SegTab } from "./buttons/seg-tab";
 import { KeyButton, type KeyState } from "./buttons/key-button";
 import { PingButton } from "./buttons/ping-button";
 import { TileButton } from "./buttons/tile-button";
@@ -51,4 +53,33 @@ export function TileDemo() {
 export function BurgerDemo() {
   const [open, setOpen] = useState(false);
   return <BurgerButton expanded={open} controls="none" onClick={() => setOpen((o) => !o)} />;
+}
+
+export function SegDemo() {
+  const [tab, setTab] = useState(0);
+  const labels = ["Models", "Security", "Edge"];
+  return (
+    <div
+      role="tablist"
+      aria-label="Demo tabs"
+      className="inline-flex gap-1 rounded-[28px] border border-line bg-panel p-1.5"
+    >
+      {labels.map((l, i) => (
+        <SegTab
+          key={l}
+          id={`sg-tab-${i}`}
+          controls="sg-panel"
+          selected={tab === i}
+          onSelect={() => setTab(i)}
+          count={i + 2}
+        >
+          {l}
+        </SegTab>
+      ))}
+    </div>
+  );
+}
+
+export function CmdDemo() {
+  return <CmdButton onOpen={() => {}} />;
 }

@@ -14,7 +14,14 @@ import { OrbitLink } from "@/components/buttons/orbit-link";
 import { buttonRegistry } from "@/components/buttons/registry";
 import { SlabLink } from "@/components/buttons/slab-link";
 import { SweepButton } from "@/components/buttons/sweep-button";
-import { KeyDemo, PingDemo, TileDemo, BurgerDemo } from "@/components/styleguide-demos";
+import {
+  KeyDemo,
+  PingDemo,
+  TileDemo,
+  BurgerDemo,
+  SegDemo,
+  CmdDemo,
+} from "@/components/styleguide-demos";
 import { Icon } from "@/components/icon";
 
 export const metadata: Metadata = {
@@ -68,6 +75,8 @@ export default function StyleguidePage() {
     next: <NextLink href="#" title="CodeMind AI" kicker="Next project" />,
     skip: <span className="mono text-muted">Press Tab on any page: it drops in from the top.</span>,
     ping: <PingDemo />,
+    seg: <SegDemo />,
+    cmd: <CmdDemo />,
   };
 
   return (

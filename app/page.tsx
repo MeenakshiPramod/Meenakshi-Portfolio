@@ -11,7 +11,10 @@ export default function Home() {
   const askEnabled = process.env.FEATURE_ASK_ASSISTANT === "true";
   return (
     <main id="main" className="pt-0">
-      <Hero site={content.site} />
+      <Hero
+        site={content.site}
+        tools={content.skills.skills.map((s) => ({ label: s.label, icon: s.icon }))}
+      />
       <About site={content.site} education={content.education} />
       <Experience items={content.experience} />
       <SkillsSection content={content} />

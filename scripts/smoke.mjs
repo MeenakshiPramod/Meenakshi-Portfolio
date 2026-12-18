@@ -42,7 +42,7 @@ const browser = await chromium.launch({ executablePath: chrome });
 
   // Skills inspector: click a tile, expect "where I used it" detail.
   await page.locator("#skills").scrollIntoViewIfNeeded();
-  const tile = page.locator("#skills button").first();
+  const tile = page.locator("#skills [aria-pressed]").first();
   await tile.click();
   const pressed = await tile.getAttribute("aria-pressed").catch(() => null);
   const skillsText = await page.locator("#skills").innerText();
@@ -73,6 +73,33 @@ const browser = await chromium.launch({ executablePath: chrome });
     "valid submit gives a clear result message",
     /not configured|set up|sent|thanks|email me/i.test(after2),
     after2.replace(/\s+/g, " ").slice(-140),
+  );
+
+  // Skill tabs: switch group with the arrow keys and see its skills.
+  const tab1 = page.locator('#skills [role="tab"]').first();
+  await tab1.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(500);
+  const secondSelected = await page
+    .locator('#skills [role="tab"]')
+    .nth(1)
+    .getAttribute("aria-selected");
+  check("skill tabs move with the arrow keys", secondSelected === "true");
+
+  // Command palette: Ctrl+K opens it, typing filters, Enter goes to the case study.
+  await page.goto(base);
+  await page.keyboard.press("Control+k");
+  const dialogOpen = await page.locator("dialog.palette").evaluate((d) => d.open);
+  check("Ctrl+K opens the command palette", dialogOpen);
+  await page.keyboard.type("defender");
+  const optionCount = await page.locator('dialog.palette [role="option"]').count();
+  check("palette filters results", optionCount >= 1 && optionCount < 6, `${optionCount} option(s)`);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/projects\/defender/, { timeout: 5000 }).catch(() => {});
+  check(
+    "palette Enter opens the case study",
+    page.url().includes("/projects/defender"),
+    page.url(),
   );
 
   // Keyboard: Tab reaches the skip link first.

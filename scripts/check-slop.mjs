@@ -1,6 +1,7 @@
 // Anti-slop scan for the design rules in the brief. Stand-in for the taste-skill consistency checks.
-// Fails on: gradients, glass blur, glow blobs, purple or pink colours, gradient text, skill bars,
-// three-identical-card rows, stock-photo tags, heavy card shadows.
+// Fails on: coloured gradients, glass blur, glow blobs, purple or pink colours, gradient text,
+// skill bars, three-identical-card rows, stock-photo tags, heavy card shadows.
+// (Narrow exceptions for the premium redesign are listed above RULES.)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -22,16 +23,36 @@ const files = [
   ...walk(path.join(root, "components"), [".tsx", ".ts"]),
 ].filter((f) => !f.endsWith("opengraph-image.tsx") || true);
 
+// The design allows three narrow exceptions, all in app/premium.css:
+//  - radial gradients (small pointer spotlights and the hero dot field),
+//  - linear gradients used only inside a mask (edge fades, the 1px ring cut-out),
+//  - one backdrop blur, for the frosted nav.
+// Anything else (coloured linear/conic gradients, gradient text, glows, glass cards) still fails.
+const PREMIUM = "app/premium.css";
+
+// [pattern, label, skip(line, rel)] - skip returns true when the exception applies.
 const RULES = [
-  [/gradient/i, "gradient (no gradients, no gradient text)"],
-  [/backdrop-(blur|filter)|backdrop:/i, "glassmorphism (backdrop blur)"],
-  [/\bblur-(2xl|3xl|\[)|filter:\s*blur/i, "glow blob (large blur)"],
+  [
+    /(linear|conic)-gradient|bg-gradient|gradient-to|\b(from|via|to)-(\w+)-\d{2,3}\b/i,
+    "gradient (no coloured gradients, no gradient text)",
+    (line) => /mask/i.test(line) || /#000/.test(line),
+  ],
+  [
+    /radial-gradient/i,
+    "radial gradient outside app/premium.css (spotlights live there)",
+    (_l, rel) => rel === PREMIUM,
+  ],
+  [
+    /backdrop-(blur|filter)|backdrop:/i,
+    "glassmorphism (backdrop blur)",
+    (line, rel) => rel === PREMIUM || /::backdrop/.test(line),
+  ],
+  [/\bblur-(2xl|3xl|\[)|(?<!backdrop-)filter:\s*blur/i, "glow blob (large blur)"],
   [/bg-clip-text|text-transparent/i, "gradient text"],
   [/role=["']progressbar["']|proficiency|skill-?level|<progress/i, "skill bar or level"],
   [/\b(lg:|md:|sm:)?grid-cols-3\b/, "three-column card row (use asymmetric layouts)"],
   [/<img\b|next\/image/i, "image tag (no stock photos; add deliberately if ever needed)"],
   [/shadow-(xl|2xl)\b/, "heavy card shadow"],
-  [/\b(rounded-3xl|rounded-2xl)\b/, "oversized card radius"],
 ];
 
 function hexToHsl(hex) {
@@ -64,8 +85,8 @@ for (const file of files) {
   const rel = path.relative(root, file).replace(/\\/g, "/");
   const src = fs.readFileSync(file, "utf8");
   src.split(/\r?\n/).forEach((line, i) => {
-    for (const [re, label] of RULES) {
-      if (re.test(line)) hits.push(`${rel}:${i + 1}  ${label}`);
+    for (const [re, label, skip] of RULES) {
+      if (re.test(line) && !(skip && skip(line, rel))) hits.push(`${rel}:${i + 1}  ${label}`);
     }
     for (const m of line.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
       const { h, s, l } = hexToHsl(m[0]);

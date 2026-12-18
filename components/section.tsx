@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** A page section: channel name in the margin column, content on the 12-column grid. */
+/** A page section: an eyebrow chip, then the content across the full width of the wrap. */
 export function Section({
   id,
   channel,
@@ -14,11 +14,9 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className="section">
-      <div className="wrap grid gap-x-6 gap-y-8 md:grid-cols-12">
-        <div className="md:col-span-2">
-          <p className="channel md:sticky md:top-24">{channel}</p>
-        </div>
-        <div className="md:col-span-10">{children}</div>
+      <div className="wrap">
+        <p className="eyebrow">{channel}</p>
+        <div className="mt-7">{children}</div>
       </div>
     </section>
   );

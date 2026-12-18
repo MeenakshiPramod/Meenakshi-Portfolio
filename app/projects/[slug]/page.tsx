@@ -6,6 +6,7 @@ import { BracketLink } from "@/components/buttons/bracket-link";
 import { NextLink } from "@/components/buttons/next-link";
 import { Icon } from "@/components/icon";
 import { MaskedHeading } from "@/components/masked-heading";
+import { SpotlightCard } from "@/components/spotlight-card";
 import { TodoNote } from "@/components/todo-note";
 import { getProject, loadContent, showTodos } from "@/lib/content";
 import type { CaseSection, Project } from "@/lib/content/schema";
@@ -40,14 +41,13 @@ function todoFor(p: Project, s: CaseSection) {
 
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-x-6 md:py-16"
-    >
-      <h2 id={id} className="display text-3xl md:col-span-3 md:text-4xl">
-        {title}
-      </h2>
-      <div className="md:col-span-9">{children}</div>
+    <section aria-labelledby={id}>
+      <SpotlightCard className="grid gap-6 p-7 md:grid-cols-12 md:gap-x-8 md:p-10">
+        <h2 id={id} className="display text-3xl md:col-span-3 md:text-4xl">
+          {title}
+        </h2>
+        <div className="md:col-span-9">{children}</div>
+      </SpotlightCard>
     </section>
   );
 }
@@ -86,22 +86,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   };
 
   return (
-    <main id="main" className="pt-16">
-      <article className="wrap pt-10 pb-20 md:pt-14">
+    <main id="main" className="pt-24">
+      <article className="wrap pt-8 pb-20 md:pt-12">
         <BackLink href="/#projects">All projects</BackLink>
 
         <header className="mt-10 grid gap-8 md:grid-cols-12 md:gap-x-6">
           <div className="md:col-span-9">
-            <MaskedHeading as="h1" className="display text-[clamp(3rem,9vw,7.5rem)]">
+            <MaskedHeading
+              as="h1"
+              className="display text-[clamp(3rem,8.4vw,7.2rem)] leading-[0.95]"
+            >
               {p.title}
             </MaskedHeading>
-            <p className="display mt-4 text-2xl text-[var(--muted)] [font-stretch:90%] md:text-3xl">
-              {p.subtitle}
-            </p>
+            <p className="display mt-5 text-2xl text-[var(--muted)] md:text-3xl">{p.subtitle}</p>
           </div>
           <div className="md:col-span-3 md:pt-4">
             {inProgress ? (
-              <p className="mono inline-block border border-accent px-2.5 py-1 text-accent">
+              <p className="mono inline-flex items-center gap-2 rounded-full border border-accent/60 px-3 py-1 text-accent">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-fill" />
                 in progress
               </p>
             ) : null}
@@ -128,12 +130,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               <TodoNote id={p.todos.find((t) => t.section === "links")!.id} />
             ) : null}
             {p.stack.length > 0 ? (
-              <ul
-                className="mono mt-5 flex flex-wrap gap-x-5 gap-y-2 text-muted"
-                aria-label="Tools used"
-              >
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools used">
                 {p.stack.map((s) => (
-                  <li key={s.label} className="flex items-center gap-1.5">
+                  <li key={s.label} className="chip">
                     <Icon name={s.icon} size={15} />
                     {s.label}
                   </li>
@@ -144,12 +143,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </div>
 
         {inProgress && missing.length > 0 && !showTodos() ? (
-          <p className="mt-16 max-w-[58ch] border-t border-line pt-8 text-lg text-[var(--muted)]">
+          <p className="card mt-14 max-w-[58ch] p-7 text-lg text-[var(--muted)] md:p-10">
             This project is in progress. I will write the full case study when it ships, with the
             problem, the architecture, the decisions and the results.
           </p>
         ) : (
-          <div className="mt-16">
+          <div className="mt-14 space-y-5">
             {section(
               "problem",
               "Problem",
@@ -166,7 +165,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 {c.built?.map((t) => (
                   <li
                     key={t}
-                    className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5 before:bg-accent"
+                    className="relative pl-6 before:absolute before:top-[0.72em] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent-fill"
                   >
                     {t}
                   </li>
@@ -181,9 +180,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             {section(
               "decisions",
               "Decisions and trade-offs",
-              <ol className="space-y-10">
+              <ol className="divide-y divide-line">
                 {c.decisions?.map((d) => (
-                  <li key={d.title}>
+                  <li key={d.title} className="py-8 first:pt-0 last:pb-0">
                     <h3 className="display text-2xl md:text-3xl">{d.title}</h3>
                     <p className="mt-3 max-w-[62ch] text-lg">{d.body}</p>
                     <p className="mt-3 max-w-[62ch] text-muted">
@@ -197,14 +196,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             {section(
               "results",
               "Results",
-              <ul className="max-w-[62ch] space-y-4 text-lg">
+              <dl className="grid gap-4 sm:grid-cols-2">
                 {c.results?.map((r) => (
-                  <li key={r.value}>
-                    <strong className="display text-2xl md:text-3xl">{r.value}</strong>
-                    <span className="block text-muted">{r.label}</span>
-                  </li>
+                  <div key={r.value} className="rounded-2xl border border-line bg-bg/60 p-6">
+                    <dt className="display text-3xl md:text-5xl">{r.value}</dt>
+                    <dd className="mt-2 text-muted">{r.label}</dd>
+                  </div>
                 ))}
-              </ul>,
+              </dl>,
             )}
             {section(
               "improve",
@@ -213,7 +212,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 {c.improve?.map((t) => (
                   <li
                     key={t}
-                    className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5 before:bg-accent"
+                    className="relative pl-6 before:absolute before:top-[0.72em] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent-fill"
                   >
                     {t}
                   </li>

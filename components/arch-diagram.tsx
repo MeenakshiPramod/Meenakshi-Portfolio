@@ -34,7 +34,7 @@ export function ArchDiagram({ arch, title }: { arch: Architecture; title: string
   return (
     <figure>
       <div
-        className="hidden overflow-x-auto border border-line bg-panel md:block"
+        className="hidden overflow-x-auto rounded-2xl border border-line bg-bg/60 md:block"
         tabIndex={0}
         role="region"
         aria-label={`${title} architecture diagram`}

@@ -1,0 +1,274 @@
+/*
+ * Premium surface language: eyebrow chips, spotlight cards, the hero dot field, the tool marquee,
+ * the frosted nav and the command palette. No coloured gradients, no gradient text, no blobs:
+ * the only gradients here are small radial spotlights that follow the pointer, plus the standard
+ * two-layer mask trick that cuts a 1px ring out of a box (see scripts/check-slop.mjs).
+ */
+
+/* Eyebrow chip above each section heading. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+}
+
+/* Surfaces */
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--panel);
+}
+
+/* Spotlight: a soft light and a 1px ring follow the pointer inside the card. */
+.spot {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  transition: border-color 240ms ease;
+}
+.spot::before,
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+.spot::before {
+  z-index: -1;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 11%, transparent),
+    transparent 70%
+  );
+}
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 80%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.spot:hover::before,
+.spot:hover::after,
+.spot:focus-within::before,
+.spot:focus-within::after {
+  opacity: 1;
+}
+
+/* Tilt cards ease back to flat. The transform itself is set from the pointer. */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* Hero dot field: dots that brighten near the pointer. */
+.dotfield {
+  --mx: 50%;
+  --my: 30%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--text) 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    #000 0%,
+    rgb(0 0 0 / 0.18) 55%,
+    rgb(0 0 0 / 0.07) 100%
+  );
+  mask-image: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    #000 0%,
+    rgb(0 0 0 / 0.18) 55%,
+    rgb(0 0 0 / 0.07) 100%
+  );
+}
+.dotfield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 70%, transparent) 1.2px,
+    transparent 1.8px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(180px circle at var(--mx) var(--my), #000, transparent 100%);
+  mask-image: radial-gradient(180px circle at var(--mx) var(--my), #000, transparent 100%);
+}
+
+/* Hero name: words rise through a mask. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.word > span {
+  display: inline-block;
+  animation: rise 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--w, 0) * 110ms + 60ms);
+}
+
+/* Frosted nav: the one place backdrop blur is used. */
+.frost {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--line);
+}
+
+/* Tool marquee */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  padding-right: 14px;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee__track {
+    flex-wrap: wrap;
+    animation: none;
+  }
+  .marquee__track[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Keyboard hint */
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Scroll progress line along the top edge */
+.scroll-line {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--accent-fill);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Command palette */
+.palette {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 96px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+  overflow: hidden;
+}
+.palette::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.palette-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.palette-opt[aria-selected="true"] {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.palette-opt svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* Sticky stack (experience): cards pin and the previous one recedes. */
+@media (min-width: 768px) {
+  .stack-card {
+    position: sticky;
+    top: calc(96px + var(--n, 0) * 18px);
+  }
+}
