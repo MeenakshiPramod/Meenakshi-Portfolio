@@ -175,17 +175,6 @@ body {
   fill: var(--faint);
 }
 
-/* TODO notes: only rendered in development or when NEXT_PUBLIC_SHOW_TODOS=true */
-.todo-note {
-  border: 1px dashed var(--accent);
-  border-radius: 10px;
-  color: var(--accent);
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
 /* Architecture diagram */
 .arch-node-label {
   font-family: var(--font-display);

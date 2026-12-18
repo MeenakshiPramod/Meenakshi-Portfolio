@@ -5,7 +5,6 @@ import { MaskedHeading } from "../masked-heading";
 import { Section } from "../section";
 import { SpotlightCard } from "../spotlight-card";
 import { Tilt } from "../tilt";
-import { TodoNote } from "../todo-note";
 import type { Project } from "@/lib/content/schema";
 
 export function ProjectsSection({ projects }: { projects: Project[] }) {
@@ -64,9 +63,6 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                       ))}
                     </ul>
                   ) : null}
-                  {p.todos.some((t) => t.section === "stack") ? (
-                    <TodoNote id={p.todos.find((t) => t.section === "stack")!.id} />
-                  ) : null}
 
                   <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <SlabLink href={`/projects/${p.slug}`} label={`Read case study: ${p.title}`}>
@@ -83,7 +79,6 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                       </BracketLink>
                     ) : null}
                   </div>
-                  {inProgress ? <TodoNote id="fin-links" /> : null}
                 </div>
 
                 <div className="md:col-span-5">
