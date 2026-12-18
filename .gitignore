@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+coverage
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.netlify
+# Local reference material and skill clones (contain a phone number / third-party repos)
+/references/
+/~/
+/shots/
+/.lighthouse/

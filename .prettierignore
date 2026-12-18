@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+coverage
+package-lock.json
+~
+references
+shots
+.lighthouse
+lib/icons/brand.generated.ts
+public/*.pdf
