@@ -3,7 +3,6 @@ import { MaskedHeading } from "../masked-heading";
 import { Section } from "../section";
 import { SkillsGrid, type SkillView } from "./skills";
 import { SpotlightCard } from "../spotlight-card";
-import { TodoNote } from "../todo-note";
 import { resolveRef, type Content } from "@/lib/content";
 
 const linkClass = "text-muted underline decoration-[var(--accent)] underline-offset-4";
@@ -19,7 +18,6 @@ export function SkillsSection({ content }: { content: Content }) {
       return { title: res.title, href: res.href, note: r.note, kind: r.kind };
     }),
   }));
-  const missing = content.skills.skills.some((s) => s.usedIn.length === 0);
 
   return (
     <Section id="skills" channel="Skills" labelledBy="skills-title">
@@ -37,7 +35,6 @@ export function SkillsSection({ content }: { content: Content }) {
 
       <div className="mt-12">
         <SkillsGrid groups={content.skills.groups} skills={skills} />
-        {missing ? <TodoNote id="java-c-usage" /> : null}
       </div>
 
       <div className="mt-24">
