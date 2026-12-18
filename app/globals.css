@@ -1,0 +1,321 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@import "./buttons.css";
+
+/*
+ * Mission-control tokens. Dark is the default; [data-theme="light"] overrides.
+ * Contrast ratios are checked by scripts/contrast.mjs (all text pairs >= 4.5:1).
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0e1513;
+  --panel: #141c19;
+  --panel-2: #1b2521;
+  --line: #2a3732;
+  --line-strong: #3b4a44;
+  --text: #e8ece6;
+  --muted: #a3b0a8;
+  --faint: #8b9a92;
+  --accent: #f0a93b; /* sodium amber, used for text, lines, focus */
+  --accent-fill: #f0a93b; /* amber, used as a fill behind dark text */
+  --on-accent: #1a1100;
+  --key-edge: #9a6a12;
+  --ok: #7fd1a0;
+  --danger: #ff8f7a;
+  --guide: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #edf0ec;
+  --panel: #f8faf7;
+  --panel-2: #e3e8e2;
+  --line: #c5cec7;
+  --line-strong: #9fada5;
+  --text: #101715;
+  --muted: #46534c;
+  --faint: #5a6760;
+  --accent: #8f5a00;
+  --accent-fill: #f0a93b;
+  --on-accent: #1a1100;
+  --key-edge: #8a5a07;
+  --ok: #1d6b3f;
+  --danger: #b3321b;
+  --guide: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --font-display: var(--f-display), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--f-text), system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+/* One visible focus style for every interactive element. Components must not remove it. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 150px);
+  border-top: 1px solid var(--line);
+}
+
+/* Type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 80%;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+/* Section scaffold: a console-style channel name in the margin, content on the grid. */
+.channel {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--faint);
+}
+
+.channel::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border: 1px solid var(--accent);
+  vertical-align: baseline;
+}
+
+/* Twelve faint column guides behind the page, like a plotting grid. */
+.grid-guides {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.grid-guides > div {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (min-width: 768px) {
+  .grid-guides > div {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+.grid-guides span {
+  border-left: 1px solid var(--guide);
+}
+.grid-guides span:last-child {
+  border-right: 1px solid var(--guide);
+}
+
+/* Hero entrance: supporting content settles in once. The name is never hidden (LCP). */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+
+/* Request trace */
+.trace-text-title {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 650;
+  font-size: 17px;
+  fill: var(--text);
+}
+.trace-text-desc {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--muted);
+}
+.trace-text-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.trace-text-end {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--faint);
+}
+
+/* TODO notes: only rendered in development or when NEXT_PUBLIC_SHOW_TODOS=true */
+.todo-note {
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Architecture diagram */
+.arch-node-label {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 650;
+  font-size: 16px;
+  fill: var(--text);
+}
+.arch-node-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+.arch-edge-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--faint);
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.field::placeholder {
+  color: var(--faint);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field:focus-visible {
+  outline-offset: 1px;
+}
+
+.sr-only-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Resume sheet: always paper-coloured, on screen and in print. */
+.resume-sheet {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111111;
+  --muted: #333333;
+  --faint: #555555;
+  --line: #cccccc;
+  --accent: #7a4d00;
+  background: #ffffff;
+  color: #111111;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .resume-sheet a {
+    color: #000000;
+    text-decoration: none;
+  }
+  .resume-sheet li,
+  .resume-sheet article {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
