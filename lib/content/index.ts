@@ -91,8 +91,3 @@ export function allTodos(content: Content = loadContent()): Todo[] {
   );
   return [...content.todos, ...projectTodos];
 }
-
-/** Todos are shown on the page in development, or when SHOW_TODOS is set. */
-export function showTodos(): boolean {
-  return process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_TODOS === "true";
-}

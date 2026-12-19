@@ -49,7 +49,6 @@ Copy `.env.example` to `.env.local`. Never commit real values.
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`         | Set to your domain to switch on Plausible analytics. Off when empty.                                       |
 | `FEATURE_ASK_ASSISTANT`                | `true` turns on the phase 2 assistant. Off by default. The UI reads it at build time, the API at run time. |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Key and optional model override for the assistant.                                                         |
-| `NEXT_PUBLIC_SHOW_TODOS`               | `true` shows TODO notes in a production build.                                                             |
 
 Without the Resend variables the contact form shows a clear "not configured" message and sends nothing.
 
